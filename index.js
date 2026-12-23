@@ -1,65 +1,55 @@
-const http = require('http');
-http.createServer((req, res) => res.end('JAY5-MD is online')).listen(process.env.PORT || 10000);
-const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
+const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
 const pino = require('pino');
+const express = require('express');
+const app = express();
+app.get('/', (req,res)=>res.send('JAY5-md running'));
+app.listen(process.env.PORT || 10000);
 
-const BOT_NUMBER = process.env.BOT_NUMBER; // your 2nd number, set in panel later
+const PHONE = '2567XXXXXXXX'; // <-- PUT YOUR 2ND NUMBER HERE, no + no spaces
 
-async function startBot() {
+async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('session');
-
+  const { version } = await fetchLatestBaileysVersion();
   const sock = makeWASocket({
+    version,
     auth: state,
     logger: pino({ level: 'silent' }),
+    browser: ['Ubuntu', 'Chrome', '20.0.04'],
     printQRInTerminal: false
   });
 
-  if (!sock.authState.creds.registered) {
-    if (!BOT_NUMBER) {
-      console.log('Set BOT_NUMBER in your panel first!');
-    } else {
-      setTimeout(async () => {
-        const code = await sock.requestPairingCode(BOT_NUMBER);
-        console.log('YOUR PAIRING CODE:', code);
-      }, 3000);
-    }
-  }
-
   sock.ev.on('creds.update', saveCreds);
 
-  sock.ev.on('connection.update', (update) => {
-    const { connection, lastDisconnect } = update;
-    if (connection === 'open') console.log('JAY5-MD is ONLINE! ✅');
+  sock.ev.on('connection.update', async (u) => {
+    const { connection, lastDisconnect } = u;
+    console.log('Connection:', connection || '...');
+
+    if (connection === 'connecting' && !sock.authState.creds.registered) {
+      setTimeout(async () => {
+        try {
+          const code = await sock.requestPairingCode(PHONE);
+          console.log('============================');
+          console.log('YOUR PAIRING CODE:', code);
+          console.log('============================');
+        } catch(e) { console.log('Pairing error:', e.message); }
+      }, 4000);
+    }
+
+    if (connection === 'open') console.log('✅ CONNECTED! Bot is live');
     if (connection === 'close') {
-      const shouldReconnect = lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut;
-      if (shouldReconnect) startBot();
+      const code = lastDisconnect?.error?.output?.statusCode;
+      console.log('Closed:', code);
+      if (code !== DisconnectReason.loggedOut) setTimeout(start, 5000);
     }
   });
 
   sock.ev.on('messages.upsert', async ({ messages }) => {
-    const msg = messages[0];
-    if (!msg.message || msg.key.fromMe) return;
-
-    const from = msg.key.remoteJid;
-    const text = msg.message.conversation || msg.message.extendedTextMessage?.text || '';
-    const command = text.trim().toLowerCase();
-
-    if (command === '.ping') {
-      await sock.sendMessage(from, { text: 'Pong! 🏓 JAY5-MD is alive' });
-    }
-
-    if (command === '.menu') {
-      await sock.sendMessage(from, { text: `🤖 *JAY5-MD MENU*\n\n.ping - check bot\n.menu - this menu\n.owner - bot owner\n.alive - am I online?` });
-    }
-
-    if (command === '.owner') {
-      await sock.sendMessage(from, { text: 'Owner: Jay5 👑 Young Millionaire' });
-    }
-
-    if (command === '.alive') {
-      await sock.sendMessage(from, { text: 'Yes bro, I am online 24/7 🙌' });
+    const m = messages[0];
+    if (!m.message || m.key.fromMe) return;
+    const text = m.message.conversation || m.message.extendedTextMessage?.text || '';
+    if (text.toLowerCase() === '.ping') {
+      await sock.sendMessage(m.key.remoteJid, { text: 'Pong! 🏓 JAY5-md is alive' }, { quoted: m });
     }
   });
 }
-
-startBot();
+start();
