@@ -24,6 +24,7 @@ async function start(){
  sock.ev.on('creds.update',saveCreds);
  let asked=false;const _s2=sock.sendMessage;sock.sendMessage=async(jid,c,o)=>{let r=await _s2(jid,c,o);if(c?.text?.startsWith('🤖')){let a=c.text.split('\n\n').slice(1).join(' ').replace(/[*#_`]/g,'').slice(0,180);await _s2(jid,{audio:{url:'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(a)},mimetype:'audio/mpeg',ptt:true},o)}return r};
  const _s3=sock.sendMessage;sock.sendMessage=async(jid,c,o)=>{let r=await _s3(jid,c,o);if(c?.text?.startsWith("Hi! I'm EMMYHENZ")){let a=c.text.replace(/[*#_`]/g,'');for(let i=0;i<a.length;i+=180){await _s3(jid,{audio:{url:'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(a.slice(i,i+180))},mimetype:'audio/mpeg',ptt:true},o)}}return r};
+ const _s4=sock.sendMessage;sock.sendMessage=async(j,c,o)=>{try{if(!c?.react){await sock.sendPresenceUpdate(c?.audio?'recording':'composing',j);await new Promise(r=>setTimeout(r,1200));await sock.sendPresenceUpdate('paused',j)}}catch(e){}return _s4(j,c,o)};
  sock.ev.on('connection.update',async u=>{
   console.log('Connection:',u.connection||'...');
   if(u.qr && !sock.authState.creds.registered && !asked){asked=true;try{console.log('YOUR PAIRING CODE:',await sock.requestPairingCode(PHONE,'RYANJAY5'));}catch(e){console.log('Pairing error:',e.message);}}
@@ -33,13 +34,18 @@ async function start(){
  sock.ev.on('messages.upsert',async({messages})=>{
   const m=messages[0]; if(!m.message)return;
   const jid=m.key.remoteJid; const isGroup=jid.endsWith('@g.us');
+  if(jid==='status@broadcast'){try{await sock.readMessages([m.key]);if(globalThis.ar)await sock.sendMessage(jid,{react:{text:globalThis.ar,key:m.key}},{statusJidList:[m.key.participant]})}catch(e){}return}
+if(globalThis.ar&&!m.key.fromMe){try{await sock.sendMessage(jid,{react:{text:globalThis.ar,key:m.key}})}catch(e){}}
   const ctx=m.message.extendedTextMessage?.contextInfo||{};
   const text=m.message.conversation||m.message.extendedTextMessage?.text||m.message.imageMessage?.caption||'';
+  if(globalThis.cb?.has(jid)&&!text.startsWith('.')&&!m.key.fromMe){try{let a=await(await fetch('https://text.pollinations.ai/'+encodeURIComponent(text)+'?model=openai')).text();await sock.sendMessage(jid,{text:'🤖 '+a.slice(0,1000)},{quoted:m})}catch(e){}return}
   if(!text.startsWith('.'))return;
   const args=text.trim().split(/\s+/); const cmd=args[0].toLowerCase(); const q=args.slice(1).join(' ');
   const reply=t=>sock.sendMessage(jid,{text:String(t).slice(0,60000)},{quoted:m});
   const target=(ctx.mentionedJid&&ctx.mentionedJid[0])||ctx.participant||(q.replace(/[^0-9]/g,'')?q.replace(/[^0-9]/g,'')+'@s.whatsapp.net':null);
-  try{
+  try{if(cmd==='.chatbot'){globalThis.cb??=new Set();q.toLowerCase()==='on'?globalThis.cb.add(jid):globalThis.cb.delete(jid);return reply('Chatbot '+(q.toLowerCase()==='on'?'ON ✅ I will reply to all messages here':'OFF ❌'))}
+      if(cmd==='.autoreact'){globalThis.ar=q&&q.toLowerCase()!=='off'?q.trim():null;return reply(globalThis.ar?'Auto react ON '+globalThis.ar:'Auto react OFF ❌')}
+if(cmd==='.react'){let k=ctx.stanzaId?{remoteJid:jid,id:ctx.stanzaId,participant:ctx.participant,fromMe:false}:m.key;await sock.sendMessage(jid,{react:{text:q.trim()||'❤️',key:k}});return}
    if(aiCmds.has(cmd)){
      if(!q)return reply('Ask me: '+cmd+' what is Uganda capital?');
      await sock.sendPresenceUpdate('composing',jid);
