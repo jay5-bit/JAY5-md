@@ -1,4 +1,4 @@
-import makeWASocket, { Browsers, DisconnectReason, useMultiFileAuthState, downloadMediaMessage, fetchLatestWaWebVersion } from '@whiskeysockets/baileys';
+import makeWASocket, { Browsers, useMultiFileAuthState, downloadMediaMessage, fetchLatestWaWebVersion } from '@whiskeysockets/baileys';
 import http from 'http';
 http.createServer((req,res)=>res.end('JAY5-md running')).listen(process.env.PORT || 10000);
 const PHONE = '256753799497'; // CHANGE THIS
@@ -13,6 +13,9 @@ const roasts=['Your aura is loading... still loading.','You bring everyone joy w
 const compliments=['You have main character energy.','Your vibe is unmatched.','You make this group better.'];
 const truths=['What is your biggest secret?','Who was your first crush?','What lie do you tell often?'];
 const dares=['Send a voice note singing.','Text your crush hi.','Change your DP for 1 hour.'];
+const aiCmds=new Set(['.ai','.bot','.gpt','.gpt2','.gpt3','.gpt35turbo','.gpt4','.gpt4turbo','.gpt4o','.gpt4omini','.gpt4vision','.gpt4all','.gpt5','.gpt5mini','.chatgpt','.chatgpt35','.chatgpt4','.chatgpt4o','.chatgptturbo','.chatgptplus','.chatgptelite','.o1','.o1mini','.o1preview','.o3','.o3mini','.o4','.o4mini','.o5','.o5mini','.copilot','.mscopilot','.elitecopilot','.deepseek','.deepseekv2','.deepseekv3','.deepseekv4','.deepseekr1','.deepseekr2','.deepseekcoder','.deepseekcoder2','.deepseekmath','.deepseekllm','.deepseekvl','.deepseekchat','.gemini','.geminipro','.geminiultra','.gemininano','.gemini15','.gemini15pro','.gemini15flash','.gemini20','.gemini20flash','.gemini25','.gemini25pro','.gemini25flash','.gemini3','.gemini3pro','.gemini3flash','.gemini3ultra','.bard','.palm','.palm2','.grok','.grok1','.grok15','.grok2','.grok2mini','.grok3','.grok3mini','.grok4','.grok4mini','.grokbeta','.grokvision','.claude','.claude1','.claude2','.claudeinstant','.claude3','.claude3opus','.claude3sonnet','.claude3haiku','.claude35','.claude35sonnet','.claude35haiku','.claude37','.claude37sonnet','.claude4','.claude4opus','.claude4sonnet','.claudeopus','.claudesonnet','.claudehaiku','.qwen','.qwen15','.qwen2','.qwen25','.qwen3','.qwencoder','.qwenmath','.qwenvl','.qwenmax','.qwenplus','.qwenturbo','.llama2','.llama3','.llama4','.mistral','.mixtral','.falcon','.bloom','.bloomz','.orca','.vicuna','.alpaca','.phi2','.phi3','.phi4','.wizard','.codet5','.codex','.starcoder','.codegen','.kimi','.perplexity','.yi','.yi34b','.command','.commandr','.jurassic','.ai21','.solar','.lumin','.redpajama','.dolly','.hugging','.openassist','.gptneo','.gptj','.flant5','.starlin','.talkai','.brain','.elite','.elitegpt','.assistant','.smart','.genius','.proai','.ultra','.maxai','.nova','.zenith','.apex','.vertex','.pulse','.quantum','.neo','.omega','.mathgpt','.grammar']);
+const animeCmds={'.waifu':'waifu','.neko':'neko','.megumin':'megumin','.maid':'maid','.awoo':'awoo','.garl':'waifu','.animegirl':'waifu','.dog':'https://random.dog/woof.json'};
+const reactCmds=['.hug','.kiss','.slap','.pat','.bonk','.cry','.dance','.wave','.poke','.wink','.blush','.smile','.happy','.bite','.lick','.kill','.kick2','.punch','.handhold','.highfive','.feed','.tickle','.yeet','.stare','.shrug','.clap','.sleep','.shoot','.bully','.cuddle','.nom','.glomp'];
 
 async function start(){
  const {state,saveCreds}=await useMultiFileAuthState('session');
@@ -22,17 +25,9 @@ async function start(){
  let asked=false;
  sock.ev.on('connection.update',async u=>{
   console.log('Connection:',u.connection||'...');
-  if(u.qr && !sock.authState.creds.registered && !asked){
-    asked=true;
-    try{ console.log('YOUR PAIRING CODE:',await sock.requestPairingCode(PHONE)); }
-    catch(e){ console.log('Pairing error:',e.message); }
-  }
+  if(u.qr && !sock.authState.creds.registered && !asked){asked=true;try{console.log('YOUR PAIRING CODE:',await sock.requestPairingCode(PHONE));}catch(e){console.log('Pairing error:',e.message);}}
   if(u.connection==='open')console.log('CONNECTED! Bot is live');
-  if(u.connection==='close'){
-    const c=u.lastDisconnect?.error?.output?.statusCode;
-    console.log('Closed:',c);
-    if(![401,403,440].includes(c)) setTimeout(start,10000);
-  }
+  if(u.connection==='close'){const c=u.lastDisconnect?.error?.output?.statusCode;console.log('Closed:',c);if(![401,403,440].includes(c))setTimeout(start,10000);}
  });
  sock.ev.on('messages.upsert',async({messages})=>{
   const m=messages[0]; if(!m.message)return;
@@ -41,9 +36,28 @@ async function start(){
   const text=m.message.conversation||m.message.extendedTextMessage?.text||m.message.imageMessage?.caption||'';
   if(!text.startsWith('.'))return;
   const args=text.trim().split(/\s+/); const cmd=args[0].toLowerCase(); const q=args.slice(1).join(' ');
-  const reply=t=>sock.sendMessage(jid,{text:t},{quoted:m});
+  const reply=t=>sock.sendMessage(jid,{text:String(t).slice(0,60000)},{quoted:m});
   const target=(ctx.mentionedJid&&ctx.mentionedJid[0])||ctx.participant||(q.replace(/[^0-9]/g,'')?q.replace(/[^0-9]/g,'')+'@s.whatsapp.net':null);
   try{
+   if(aiCmds.has(cmd)){
+     if(!q)return reply('Ask me: '+cmd+' what is Uganda capital?');
+     await sock.sendPresenceUpdate('composing',jid);
+     const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(q)+'?model=openai');
+     return reply('🤖 '+cmd.slice(1).toUpperCase()+'\n\n'+await r.text());
+   }
+   if(animeCmds[cmd]){
+     if(cmd==='.dog'){const d=await(await fetch(animeCmds[cmd])).json();return sock.sendMessage(jid,{image:{url:d.url},caption:'🐶 Dog'},{quoted:m});}
+     const d=await(await fetch('https://api.waifu.pics/sfw/'+animeCmds[cmd])).json();
+     return sock.sendMessage(jid,{image:{url:d.url},caption:'🌸 '+cmd.slice(1)},{quoted:m});
+   }
+   if(reactCmds.includes(cmd)){
+     const name=cmd.slice(1).replace('2','');
+     try{const d=await(await fetch('https://api.waifu.pics/sfw/'+name)).json();if(d.url)return sock.sendMessage(jid,{video:{url:d.url},gifPlayback:true,caption:name+' '+(q||'')},{quoted:m});}catch{}
+     return reply(name+' '+(q||''));
+   }
+   if(cmd==='.define'){const d=await(await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(q))).json();return reply(d[0]?q+': '+d[0].meanings[0].definitions[0].definition:'Not found');}
+   if(cmd==='.wiki'||cmd==='.wikipedia'){const d=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(q))).json();return reply(d.extract||'Not found');}
+   if(cmd==='.tts'){if(!q)return reply('.tts hello');return sock.sendMessage(jid,{audio:{url:'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(q.slice(0,200))},mimetype:'audio/mpeg',ptt:true},{quoted:m});}
    if(cmd==='.ping'||cmd==='.ping2')return reply('Pong! 🏓 JAY5-md alive');
    if(cmd==='.alive')return reply('✅ JAY5-md online!');
    if(cmd==='.owner')return reply('👑 Owner: '+OWNER);
@@ -51,7 +65,10 @@ async function start(){
    if(cmd==='.jid'||cmd==='.id')return reply('JID: '+jid);
    if(cmd==='.time')return reply('🕐 '+new Date().toLocaleString('en-GB',{timeZone:'Africa/Kampala'}));
    if(cmd==='.runtime'||cmd==='.uptime'){const s=Math.floor((Date.now()-startTime)/1000);return reply(`⏱️ ${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`);}
-   if(cmd==='.menu'||cmd==='.help'||cmd==='.menu2')return reply(`╭─「 *JAY5-md* 」\n│ 👑 ${OWNER}\n├ *MAIN*\n│ .ping .alive .owner .runtime .time .jid\n├ *GROUP*\n│ .tagall .hidetag .kick .promote .demote\n│ .mute .unmute .link .revoke .ginfo .poll .delete\n├ *FUN*\n│ .joke .fact .quote .roast .compliment\n│ .ship .lovetest .8ball .dice .coin .truth .dare .rate .aura\n├ *TOOLS*\n│ .calc .reverse .echo .fancy .base64 .binary .age .count\n├ *OWNER*\n│ .block .unblock .join .leave .vv .pair\n╰────────────`);
+   if(cmd==='.menu'||cmd==='.help'||cmd==='.menu2'){
+     const v=(title,arr)=>`\n『 ${title} 』\n╭───────────────────⊷\n`+arr.map(c=>`*┋ ⬡ ${c.replace('.','')}*`).join('\n')+`\n╰───────────────────⊷`;
+     return reply(`👑 *JAY5-md* by ${OWNER}`+v('AI',[...aiCmds])+v('ANIME',['.waifu','.neko','.megumin','.maid','.awoo','.dog'])+v('FUN',['.joke','.fact','.quote','.roast','.compliment','.ship','.lovetest','.8ball','.dice','.coin','.truth','.dare','.rate','.aura',...reactCmds])+v('GROUP',['.tagall','.hidetag','.kick','.promote','.demote','.add','.mute','.unmute','.link','.revoke','.ginfo','.poll','.delete'])+v('TOOLS',['.calc','.define','.wiki','.tts','.reverse','.echo','.fancy','.base64','.binary','.age','.count'])+v('MAIN',['.ping','.alive','.owner','.runtime','.time','.jid','.menu'])+v('OWNER',['.block','.unblock','.join','.leave','.vv','.pair']));
+   }
    if(cmd==='.joke')return reply(pick(jokes));
    if(cmd==='.fact')return reply(pick(facts));
    if(cmd==='.quote'||cmd==='.quotes')return reply(pick(quotes));
@@ -73,7 +90,7 @@ async function start(){
    if(cmd==='.binary')return reply(q.split('').map(c=>c.charCodeAt(0).toString(2)).join(' '));
    if(cmd==='.calc'){if(!/^[0-9+\-*/(). ]+$/.test(q))return reply('Example .calc 5*5');return reply(q+' = '+eval(q));}
    if(cmd==='.age'){const y=parseInt(q);return reply(y?('Age approx: '+(new Date().getFullYear()-y)):'Example .age 2005');}
-   if(cmd==='.pair')return reply('Pairing for others coming in V2.');
+   if(cmd==='.pair')return reply('Pairing for others coming in V3.');
    if(cmd==='.block'&&target){await sock.updateBlockStatus(target,'block');return reply('Blocked ✅');}
    if(cmd==='.unblock'&&target){await sock.updateBlockStatus(target,'unblock');return reply('Unblocked ✅');}
    if(cmd==='.join'&&q){await sock.groupAcceptInvite(q.split('/').pop());return reply('Joined ✅');}
