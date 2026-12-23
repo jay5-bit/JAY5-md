@@ -1,5 +1,5 @@
 import makeWASocket, { Browsers, useMultiFileAuthState, downloadMediaMessage, fetchLatestWaWebVersion } from '@whiskeysockets/baileys';
-import http from 'http';
+import http from 'http';import fs from 'fs'; const BANNER=fs.readFileSync('./IMG-20261223-WA0851.jpg');
 http.createServer((req,res)=>res.end('JAY5-md running')).listen(process.env.PORT || 10000);
 const PHONE = '256753799497'; // CHANGE THIS
 const OWNER = 'JAY5';
