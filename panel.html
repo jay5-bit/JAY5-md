@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAY5-MD</title>
+<style>
+*{box-sizing:border-box;font-family:monospace}
+body{margin:0;background:#020402;color:#00ff66;padding:20px}
+.box{border:1px solid #00ff66;border-radius:16px;padding:20px;margin:16px auto;max-width:520px;box-shadow:0 0 25px #00ff6644;background:#061006}
+h1{text-align:center;font-size:42px;margin:5px;text-shadow:0 0 18px #00ff66}
+.center{text-align:center}.online{color:#00ff66;font-weight:bold}
+button,input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #00ff66;background:#000;color:#00ff66;font-size:16px}
+button{background:#00ff66;color:#000;font-weight:bold}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{background:#000;color:#00ff66}
+small{color:#8affb0}
+</style>
+</head>
+<body>
+<div class="box center">
+<small>> SYSTEM ONLINE_</small>
+<h1>JAY5-MD</h1>
+<p>WhatsApp Bot Panel</p>
+<p class="online">● ONLINE</p>
+<div class="menu">
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('pair')">🔗 Pair Bot</button>
+<button onclick="show('settings')">⚙️ Bot Settings</button>
+<button onclick="show('more')">⋯ More</button>
+</div>
+</div>
+
+<div class="box" id="home">
+<h2>> HOME</h2>
+<p>✅ Free: menu, ping, sticker, alive</p>
+<p>👑 Premium: autoreact, chatbot, ban/unban, anti-bug</p>
+<button onclick="location.href='https://wa.me/256XXXXXXXXX'">Contact Owner</button>
+</div>
+
+<div class="box" id="pair" style="display:none">
+<h2>> PAIR BOT</h2>
+<input id="num" placeholder="2567XXXXXXXX">
+<button onclick="alert('Pairing connects tomorrow')">Get Pairing Code</button>
+</div>
+
+<div class="box" id="settings" style="display:none">
+<h2>> BOT SETTINGS</h2>
+<input placeholder="Bot Number">
+<input type="password" placeholder="Password">
+<button onclick="alert('Login connects tomorrow')">Sign In</button>
+</div>
+
+<div class="box" id="more" style="display:none">
+<h2>> MORE</h2>
+<button>👥 Community</button>
+<button>👑 Buy Premium</button>
+<button>⬇️ Download</button>
+</div>
+
+<script>
+function show(id){
+['home','pair','settings','more'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')
+}
+</script>
+</body>
+</html>
