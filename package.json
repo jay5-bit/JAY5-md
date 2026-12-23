@@ -1,15 +1,9 @@
 {
   "name": "jay5-md",
   "version": "1.0.0",
-  "description": "JAY5-MD WhatsApp Bot coded from scratch",
   "main": "index.js",
-  "type": "commonjs",
-  "scripts": {
-    "start": "node index.js"
-  },
+  "scripts": { "start": "node index.js" },
   "dependencies": {
-    "@whiskeysockets/baileys": "^6.7.18",
-    "pino": "^9.6.0",
-    "qrcode-terminal": "^0.12.0"
+    "@whiskeysockets/baileys": "6.7.18"
   }
 }
