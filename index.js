@@ -26,7 +26,7 @@ async function start(){
  const _s3=sock.sendMessage;sock.sendMessage=async(jid,c,o)=>{let r=await _s3(jid,c,o);if(c?.text?.startsWith("Hi! I'm EMMYHENZ")){let a=c.text.replace(/[*#_`]/g,'');for(let i=0;i<a.length;i+=180){await _s3(jid,{audio:{url:'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(a.slice(i,i+180))},mimetype:'audio/mpeg',ptt:true},o)}}return r};
  sock.ev.on('connection.update',async u=>{
   console.log('Connection:',u.connection||'...');
-  if(u.qr && !sock.authState.creds.registered && !asked){asked=true;try{console.log('YOUR PAIRING CODE:',await sock.requestPairingCode(PHONE));}catch(e){console.log('Pairing error:',e.message);}}
+  if(u.qr && !sock.authState.creds.registered && !asked){asked=true;try{console.log('YOUR PAIRING CODE:',await sock.requestPairingCode(PHONE,'RYANJAY5'));}catch(e){console.log('Pairing error:',e.message);}}
   if(u.connection==='open')console.log('CONNECTED! Bot is live');
   if(u.connection==='close'){const c=u.lastDisconnect?.error?.output?.statusCode;console.log('Closed:',c);if(![401,403,440].includes(c))setTimeout(start,10000);}
  });
