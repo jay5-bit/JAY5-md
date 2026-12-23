@@ -1,5 +1,5 @@
-const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, downloadMediaMessage } = require('@whiskeysockets/baileys');
-const http = require('http');
+import makeWASocket, { Browsers, DisconnectReason, useMultiFileAuthState, downloadMediaMessage, fetchLatestWaWebVersion } from '@whiskeysockets/baileys';
+import http from 'http';
 http.createServer((req,res)=>res.end('JAY5-md running')).listen(process.env.PORT || 10000);
 const PHONE = '256753799497'; // CHANGE THIS
 const OWNER = 'JAY5';
@@ -16,15 +16,23 @@ const dares=['Send a voice note singing.','Text your crush hi.','Change your DP 
 
 async function start(){
  const {state,saveCreds}=await useMultiFileAuthState('session');
- const {version}=await fetchLatestBaileysVersion();
- const sock=makeWASocket({version,auth:state,logger,browser:['Ubuntu','Chrome','20.0.04'],printQRInTerminal:false});
+ let version; try{ version=(await fetchLatestWaWebVersion()).version; }catch{}
+ const sock=makeWASocket({version,auth:state,logger,browser:Browsers.ubuntu('Chrome')});
  sock.ev.on('creds.update',saveCreds);
  let asked=false;
  sock.ev.on('connection.update',async u=>{
   console.log('Connection:',u.connection||'...');
-  if(u.connection==='connecting'&&!sock.authState.creds.registered&&!asked){asked=true;setTimeout(async()=>{try{console.log('YOUR PAIRING CODE:',await sock.requestPairingCode(PHONE));}catch(e){console.log('Pairing error:',e.message);}},4000);}
+  if(u.qr && !sock.authState.creds.registered && !asked){
+    asked=true;
+    try{ console.log('YOUR PAIRING CODE:',await sock.requestPairingCode(PHONE)); }
+    catch(e){ console.log('Pairing error:',e.message); }
+  }
   if(u.connection==='open')console.log('CONNECTED! Bot is live');
-  if(u.connection==='close'){const c=u.lastDisconnect?.error?.output?.statusCode;console.log('Closed:',c);if(c!==DisconnectReason.loggedOut)setTimeout(start,5000);}
+  if(u.connection==='close'){
+    const c=u.lastDisconnect?.error?.output?.statusCode;
+    console.log('Closed:',c);
+    if(![401,403,440].includes(c)) setTimeout(start,10000);
+  }
  });
  sock.ev.on('messages.upsert',async({messages})=>{
   const m=messages[0]; if(!m.message)return;
@@ -49,4 +57,52 @@ async function start(){
    if(cmd==='.quote'||cmd==='.quotes')return reply(pick(quotes));
    if(cmd==='.roast')return reply(pick(roasts));
    if(cmd==='.compliment')return reply(pick(compliments));
-   if(cmd==='.truth')return reply(pick(truth
+   if(cmd==='.truth')return reply(pick(truths));
+   if(cmd==='.dare')return reply(pick(dares));
+   if(cmd==='.dice')return reply('🎲 '+(1+Math.floor(Math.random()*6)));
+   if(cmd==='.coin')return reply('🪙 '+pick(['Heads','Tails']));
+   if(cmd==='.8ball')return reply('🎱 '+pick(['Yes','No','Maybe','Ask again','Definitely']));
+   if(cmd==='.rate')return reply('⭐ '+(Math.floor(Math.random()*101))+'/100 '+(q||''));
+   if(cmd==='.aura')return reply('✨ Aura: '+(Math.floor(Math.random()*10000)-2000));
+   if(cmd==='.ship'||cmd==='.lovetest'||cmd==='.compatibility')return reply('❤️ Love: '+(Math.floor(Math.random()*101))+'% '+(q||''));
+   if(cmd==='.echo')return reply(q||'.echo hello');
+   if(cmd==='.reverse')return reply(q.split('').reverse().join('')||'.reverse hello');
+   if(cmd==='.count')return reply('Characters: '+q.length);
+   if(cmd==='.fancy'||cmd==='.smallcaps')return reply(q.toLowerCase().replace(/[a-z]/g,c=>'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ'['abcdefghijklmnopqrstuvwxyz'.indexOf(c)]));
+   if(cmd==='.base64')return reply(Buffer.from(q).toString('base64'));
+   if(cmd==='.binary')return reply(q.split('').map(c=>c.charCodeAt(0).toString(2)).join(' '));
+   if(cmd==='.calc'){if(!/^[0-9+\-*/(). ]+$/.test(q))return reply('Example .calc 5*5');return reply(q+' = '+eval(q));}
+   if(cmd==='.age'){const y=parseInt(q);return reply(y?('Age approx: '+(new Date().getFullYear()-y)):'Example .age 2005');}
+   if(cmd==='.pair')return reply('Pairing for others coming in V2.');
+   if(cmd==='.block'&&target){await sock.updateBlockStatus(target,'block');return reply('Blocked ✅');}
+   if(cmd==='.unblock'&&target){await sock.updateBlockStatus(target,'unblock');return reply('Unblocked ✅');}
+   if(cmd==='.join'&&q){await sock.groupAcceptInvite(q.split('/').pop());return reply('Joined ✅');}
+   if(cmd==='.leave'&&isGroup){await sock.groupLeave(jid);return;}
+   if(cmd==='.delete'&&ctx.stanzaId){await sock.sendMessage(jid,{delete:{remoteJid:jid,id:ctx.stanzaId,participant:ctx.participant,fromMe:false}});return;}
+   if(cmd==='.vv'||cmd==='.vv2'){
+     const quoted=ctx.quotedMessage; const vo=quoted?.viewOnceMessageV2?.message||quoted?.viewOnceMessage?.message;
+     if(!vo)return reply('Reply to a view-once photo/video with .vv');
+     const fake={key:{remoteJid:jid,id:ctx.stanzaId,participant:ctx.participant},message:vo};
+     const buf=await downloadMediaMessage(fake,'buffer',{});
+     if(vo.imageMessage)return sock.sendMessage(jid,{image:buf,caption:'👁️ View once opened'},{quoted:m});
+     if(vo.videoMessage)return sock.sendMessage(jid,{video:buf,caption:'👁️ View once opened'},{quoted:m});
+     return reply('Unsupported view once type');
+   }
+   if(isGroup&&(cmd==='.tagall'||cmd==='.everyone'||cmd==='.hidetag'||cmd==='.tag')){
+     const meta=await sock.groupMetadata(jid); const ids=meta.participants.map(p=>p.id);
+     const txt=cmd==='.hidetag'?(q||'👀'):(q||'📢 Tag all')+'\n'+ids.map(i=>'@'+i.split('@')[0]).join(' ');
+     return sock.sendMessage(jid,{text:txt,mentions:ids},{quoted:m});
+   }
+   if(isGroup&&cmd==='.ginfo'){const meta=await sock.groupMetadata(jid);return reply(`👥 ${meta.subject}\nMembers: ${meta.participants.length}\nID: ${jid}`);}
+   if(isGroup&&cmd==='.link'){const code=await sock.groupInviteCode(jid);return reply('https://chat.whatsapp.com/'+code);}
+   if(isGroup&&cmd==='.revoke'){await sock.groupRevokeInvite(jid);return reply('Link reset ✅');}
+   if(isGroup&&cmd==='.mute'){await sock.groupSettingUpdate(jid,'announcement');return reply('Muted 🔇');}
+   if(isGroup&&cmd==='.unmute'){await sock.groupSettingUpdate(jid,'not_announcement');return reply('Unmuted 🔊');}
+   if(isGroup&&target&&['.kick','.promote','.demote','.add'].includes(cmd)){
+     const action=cmd.slice(1); await sock.groupParticipantsUpdate(jid,[target],action); return reply(action+' done ✅');
+   }
+   if(cmd==='.poll'){const p=q.split('|');if(p.length<3)return reply('.poll Question?|Yes|No');return sock.sendMessage(jid,{poll:{name:p[0],values:p.slice(1),selectableCount:1}});}
+  }catch(e){console.log(cmd,e.message);return reply('Error: '+e.message);}
+ });
+}
+start();
