@@ -1,4 +1,4 @@
-const CACHE = 'jay5-md-v4';
+const CACHE = 'jay5-md-v4-bigfont';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
