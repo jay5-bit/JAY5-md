@@ -2,7 +2,8 @@ const {
   default: makeWASocket,
   useMultiFileAuthState,
   DisconnectReason,
-  fetchLatestBaileysVersion
+  fetchLatestBaileysVersion,
+  Browsers
 } = require('@whiskeysockets/baileys');
 const express = require('express');
 const pino = require('pino');
@@ -49,21 +50,40 @@ app.get('/pair', async (req, res) => {
   const num = (req.query.number || '').replace(/\D/g, '');
   if (num.length < 10) return res.json({ error: 'Enter number with country code' });
 
-  let s = sessions.get(num);
-  if (s?.connected) return res.json({ error: 'Already linked' });
-  if (!s && sessions.size >= MAX_ONLINE) {
+  let old = sessions.get(num);
+  if (old?.connected) return res.json({ error: 'Already linked' });
+
+  if (!old && sessions.size >= MAX_ONLINE) {
     return res.json({ error: 'Server full. Try again later.' });
   }
 
   try {
-    if (!s) s = await startBot(num);
-    await new Promise(r => setTimeout(r, 3000));
+    // Kill old unregistered session so old code cannot conflict
+    if (old) {
+      try { old.sock.end(); } catch {}
+      sessions.delete(num);
+      fs.rmSync(path.join(__dirname, 'sessions', num), { recursive: true, force: true });
+      await new Promise(r => setTimeout(r, 1500));
+    }
+
+    const s = await startBot(num);
+
+    // Wait until websocket is really open
+    for (let i = 0; i < 30; i++) {
+      if (s.sock.ws?.readyState === 1) break;
+      await new Promise(r => setTimeout(r, 500));
+    }
+    await new Promise(r => setTimeout(r, 2000));
+
     if (s.sock.authState.creds.registered) {
       return res.json({ error: 'Already registered, bot reconnecting' });
     }
+
     const code = await s.sock.requestPairingCode(num, 'RYANJAY5');
+    console.log('Pair code for', num, code);
     res.json({ code });
   } catch (e) {
+    console.error('Pair error:', e);
     res.json({ error: e.message });
   }
 });
@@ -91,7 +111,10 @@ async function startBot(number) {
     auth: state,
     logger: pino({ level: 'silent' }),
     printQRInTerminal: false,
-    browser: ['JAY5-MD', 'Chrome', '1.0.0']
+    browser: Browsers.ubuntu('Chrome'),
+    connectTimeoutMs: 60000,
+    keepAliveIntervalMs: 30000,
+    markOnlineOnConnect: false
   });
 
   const session = { number, sock, connected: false };
@@ -113,7 +136,17 @@ async function startBot(number) {
     if (connection === 'close') {
       session.connected = false;
       const code = lastDisconnect?.error?.output?.statusCode;
+      const registered = sock.authState.creds.registered;
+      console.log('Closed:', number, code, 'registered:', registered);
       sessions.delete(number);
+
+      // IMPORTANT: do not reconnect unregistered pairing socket.
+      // Reconnecting kills RYANJAY5 code.
+      if (!registered) {
+        fs.rmSync(folder, { recursive: true, force: true });
+        return;
+      }
+
       if (code !== DisconnectReason.loggedOut) {
         setTimeout(() => startBot(number).catch(console.error), 5000);
       } else {
