@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜</title>
+<title>&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</title>
 <link rel="manifest" href="/manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
@@ -77,110 +77,77 @@ input,select{width:100%;padding:17px;border-radius:13px;border:1px solid #333;ba
 <body>
 <header class="top">
 <img class="logo" src="/icon.jpg">
-<div class="brand"><span>𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜</span></div>
+<div class="brand"><span>&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</span></div>
 <button class="iconBtn" onclick="installApp()">⬇</button>
 <button class="signBtn" onclick="signIn()">➜ Sign In</button>
 </header>
-
 <main class="wrap">
 <section id="home" class="page active">
-<div class="badge">⚡ 𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜 Free</div>
-<h1>Deploy <span>𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜</span> Free</h1>
+<div class="badge">⚡ &#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796; Free</div>
+<h1>Deploy <span>&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</span> Free</h1>
 <p class="sub">The free WhatsApp bot you deploy and manage from one dashboard. Real commands, Premium, AI voice and more, zero setup required.</p>
-
 <div class="stats">
 <div class="stat"><div class="ico">🤖</div><b id="paired">0</b><small>BOTS PAIRED</small></div>
 <div class="stat"><div class="ico">🗄️</div><b>1</b><small>SERVER</small></div>
 <div class="stat"><div class="ico">🔌</div><b id="slots">500</b><small>AVAILABLE SLOTS</small></div>
 </div>
-
 <div class="card">
-<div class="deployHead">
-<img src="/icon.jpg">
-<div><h2>Deploy your bot</h2><p>Enter your WhatsApp number to get your pairing code. Your bot is live in about a minute.</p></div>
-</div>
+<div class="deployHead"><img src="/icon.jpg"><div><h2>Deploy your bot</h2><p>Enter your WhatsApp number to get your pairing code. Your bot is live in about a minute.</p></div></div>
 <p class="choose">Choose how to link your bot</p>
-<div class="toggle">
-<button id="pairBtn" class="active" onclick="setMode('pair')">🔑 Pair code</button>
-<button id="qrBtn" onclick="setMode('qr')">▦ QR code</button>
-</div>
+<div class="toggle"><button id="pairBtn" class="active" onclick="setMode('pair')">🔑 Pair code</button><button id="qrBtn" onclick="setMode('qr')">▦ QR code</button></div>
 <label>PHONE NUMBER (WITH COUNTRY CODE)</label>
 <input id="number" inputmode="numeric" placeholder="e.g. 2567XXXXXXXX">
 <p class="terms">By continuing you accept our <a href="#">Privacy Policy</a> and <a href="#">Terms &amp; Conditions</a>.</p>
 <button class="generate" onclick="deployBot()">⚡ Generate Pairing Code</button>
 <div id="result" class="result"></div>
 </div>
-
 <div class="grid">
 <div class="mini"><b>🆓 Free</b><p>4 bots per person<br>500MB downloads</p></div>
 <div class="mini"><b>👑 Premium</b><p>8 bots per person<br>2GB downloads</p></div>
 </div>
 </section>
-
 <section id="bots" class="page">
-<h1>My <span>Bots</span></h1>
-<p class="sub" id="myBotsText">No bot deployed yet.</p>
-<div class="card">
-<h2>Bot limit</h2>
-<p class="sub" id="limitText">Free: 4 bots</p>
+<h1>My <span>Bots</span></h1><p class="sub" id="myBotsText">No bot deployed yet.</p>
+<div class="card"><h2>Bot limit</h2><p class="sub" id="limitText">Free: 4 bots</p>
 <button class="btn" onclick="showPage('home')">Deploy another bot</button>
-<button class="btn" onclick="deleteBot()">Delete my bot session</button>
-</div>
+<button class="btn" onclick="deleteBot()">Delete my bot session</button></div>
 </section>
-
 <section id="settings" class="page">
 <h1>Bot <span>Settings</span></h1>
 <div class="card">
-<label>BOT NAME</label>
-<input id="botName" value="𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜">
-<label>MODE</label>
-<select id="botMode"><option>Public</option><option>Private</option></select>
-<label>PREFIX</label>
-<input id="prefix" value=".">
+<label>BOT NAME</label><input id="botName" value="&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;">
+<label>MODE</label><select id="botMode"><option>Public</option><option>Private</option></select>
+<label>PREFIX</label><input id="prefix" value=".">
 <button class="btn" onclick="saveSettings()">Save settings</button>
-<div id="setResult" class="result"></div>
-</div>
+<div id="setResult" class="result"></div></div>
 </section>
-
 <section id="community" class="page">
 <h1><span>Community</span></h1>
-<div class="card">
-<h2>Join JAY5 family</h2>
+<div class="card"><h2>Join JAY5 family</h2>
 <a class="btn" href="https://t.me/Jay5mdbot" target="_blank">✈️ Telegram Owner</a>
-<a class="btn" href="https://t.me/jay5bbot" target="_blank">🤖 Free Bot Channel</a>
-</div>
+<a class="btn" href="https://t.me/jay5bbot" target="_blank">🤖 Free Bot Channel</a></div>
 </section>
-
 <section id="more" class="page">
 <div class="cover"></div>
 <img class="avatar" src="/icon.jpg">
 <div class="profileName" id="profileName">JAY5 User</div>
 <div class="username" id="profileUser">@jay5user</div>
 <span class="level">⭐ Level 1 • <span id="coins">0</span> coins</span>
-
-<div class="moreTitle">More on 𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜</div>
+<div class="moreTitle">More on &#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</div>
 <button class="moreItem" onclick="alert('❤️ Channel React coming soon')">❤️<span>Channel React<small>React to WhatsApp channel posts</small></span><span class="arrow">›</span></button>
 <button class="moreItem" onclick="alert('📊 Poll Voting coming soon')">📊<span>Poll Voting<small>Vote on WhatsApp polls</small></span><span class="arrow">›</span></button>
 <button class="moreItem" onclick="dailySpin()">🎁<span>Daily Spin &amp; Tasks<small>Spin daily, earn coins</small></span><span class="arrow">›</span></button>
 <button class="moreItem" onclick="showPage('community')">💎<span>Premium<small>8 bots, 2GB downloads</small></span><span class="arrow">›</span></button>
 <button class="moreItem" onclick="alert('❓ FAQ\n\nPair code: RYANJAY5\nMenu: .menu\nOwner: https://t.me/Jay5mdbot')">❓<span>FAQ<small>Common questions</small></span><span class="arrow">›</span></button>
-
 <div class="moreTitle">All Commands</div>
 <input id="searchCmd" placeholder="Search command..." oninput="filterCmds()">
 <div id="cmdList" class="cmds"></div>
 </section>
 </main>
-
 <a class="float support" href="https://t.me/Jay5mdbot" target="_blank">🎧</a>
 <a class="float channel" href="https://t.me/jay5bbot" target="_blank">📣</a>
 <a class="float plus" href="#" onclick="showPage('home');return false">+</a>
-
-<div class="install" id="installBar">
-<img src="/icon.jpg">
-<div><b>Install 𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜</b><small>Add to home screen</small></div>
-<button onclick="installApp()">Install</button>
-</div>
-
+<div class="install"><img src="/icon.jpg"><div><b>Install &#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</b><small>Add to home screen</small></div><button onclick="installApp()">Install</button></div>
 <nav class="bottom">
 <button class="active" onclick="showPage('home',this)"><i>🏠</i>Home</button>
 <button onclick="showPage('bots',this)"><i>🚀</i>Deploy Bots</button>
@@ -188,31 +155,13 @@ input,select{width:100%;padding:17px;border-radius:13px;border:1px solid #333;ba
 <button onclick="showPage('community',this)"><i>💬</i>Community</button>
 <button onclick="showPage('more',this)"><i>•••</i>More</button>
 </nav>
-
 <script>
 let mode='pair',allCmds=[];
 const $=id=>document.getElementById(id);
-
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-$(id).classList.add('active');
-document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
-refreshBots();
-}
-function setMode(m){
-mode=m;
-$('pairBtn').classList.toggle('active',m==='pair');
-$('qrBtn').classList.toggle('active',m==='qr');
-if(m==='qr')showResult('▦ QR coming soon. Use Pair code.');
-}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});refreshBots();}
+function setMode(m){mode=m;$('pairBtn').classList.toggle('active',m==='pair');$('qrBtn').classList.toggle('active',m==='qr');if(m==='qr')showResult('▦ QR coming soon. Use Pair code.');}
 function showResult(h){$('result').style.display='block';$('result').innerHTML=h;}
-async function copyCode(){
-const code=$('pairCode').textContent.trim();
-try{await navigator.clipboard.writeText(code);alert('✅ Code copied: '+code);}
-catch(e){prompt('Copy your code:',code);}
-}
+async function copyCode(){const code=$('pairCode').textContent.trim();try{await navigator.clipboard.writeText(code);alert('✅ Code copied: '+code);}catch(e){prompt('Copy your code:',code);}}
 async function deployBot(){
 const num=$('number').value.replace(/\D/g,'');
 if(num.length<10)return showResult('❌ Enter number with country code');
@@ -229,71 +178,18 @@ showResult('✅ Enter this code in WhatsApp<br><span class="code" id="pairCode">
 loadStatus();
 }catch(e){showResult('❌ Server error, try again');}
 }
-async function loadStatus(){
-try{
-const d=await(await fetch('/status')).json();
-$('paired').textContent=d.users||0;
-$('slots').textContent=Math.max(0,500-(d.users||0));
-}catch(e){}
-}
-function refreshBots(){
-const bots=JSON.parse(localStorage.getItem('jay5_bots')||'[]');
-$('myBotsText').textContent=bots.length?('Deployed: '+bots.join(', ')):'No bot deployed yet.';
-$('limitText').textContent='Used '+bots.length+' / 4 free bots. Premium: 8 bots.';
-}
-async function deleteBot(){
-const num=localStorage.getItem('jay5_number');
-if(!num)return alert('No bot saved');
-await fetch('/delete?number='+num);
-localStorage.removeItem('jay5_bots');
-localStorage.removeItem('jay5_number');
-alert('Bot deleted');
-refreshBots();loadStatus();
-}
-function saveSettings(){
-localStorage.setItem('jay5_settings',JSON.stringify({name:$('botName').value,mode:$('botMode').value,prefix:$('prefix').value}));
-$('setResult').style.display='block';
-$('setResult').textContent='✅ Settings saved. In WhatsApp use .mode public/private';
-}
-function signIn(){
-const n=prompt('Enter your name');
-if(n){localStorage.setItem('jay5_user',n);loadProfile();alert('Welcome '+n+' 🔥');}
-}
-function loadProfile(){
-const n=localStorage.getItem('jay5_user')||'JAY5 User';
-$('profileName').textContent=n;
-$('profileUser').textContent='@'+n.toLowerCase().replace(/[^a-z0-9]/g,'');
-$('coins').textContent=localStorage.getItem('jay5_coins')||0;
-}
-function dailySpin(){
-const today=new Date().toDateString();
-if(localStorage.getItem('jay5_spin')===today)return alert('🎁 Already spun today, come tomorrow');
-const win=[10,20,50,100,200][Math.floor(Math.random()*5)];
-const total=Number(localStorage.getItem('jay5_coins')||0)+win;
-localStorage.setItem('jay5_coins',total);
-localStorage.setItem('jay5_spin',today);
-loadProfile();
-alert('🎉 You won '+win+' coins! Total: '+total);
-}
-let installPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-function installApp(){
-if(installPrompt)installPrompt.prompt();
-else alert('Browser menu → Add to Home screen');
-}
-async function loadCmds(){
-try{
-const d=await(await fetch('/commands')).json();
-allCmds=Object.values(d).flat();
-}catch(e){allCmds=['menu','ping','play','video','ai','voice'];}
-filterCmds();
-}
-function filterCmds(){
-const q=($('searchCmd').value||'').toLowerCase();
-$('cmdList').innerHTML=allCmds.filter(c=>c.includes(q)).map(c=>'<span>.'+c+'</span>').join('');
-}
-loadStatus();loadCmds();refreshBots();loadProfile();
-setInterval(loadStatus,15000);
+async function loadStatus(){try{const d=await(await fetch('/status')).json();$('paired').textContent=d.users||0;$('slots').textContent=Math.max(0,500-(d.users||0));}catch(e){}}
+function refreshBots(){const bots=JSON.parse(localStorage.getItem('jay5_bots')||'[]');$('myBotsText').textContent=bots.length?('Deployed: '+bots.join(', ')):'No bot deployed yet.';$('limitText').textContent='Used '+bots.length+' / 4 free bots. Premium: 8 bots.';}
+async function deleteBot(){const num=localStorage.getItem('jay5_number');if(!num)return alert('No bot saved');await fetch('/delete?number='+num);localStorage.removeItem('jay5_bots');localStorage.removeItem('jay5_number');alert('Bot deleted');refreshBots();loadStatus();}
+function saveSettings(){localStorage.setItem('jay5_settings',JSON.stringify({name:$('botName').value,mode:$('botMode').value,prefix:$('prefix').value}));$('setResult').style.display='block';$('setResult').textContent='✅ Settings saved. In WhatsApp use .mode public/private';}
+function signIn(){const n=prompt('Enter your name');if(n){localStorage.setItem('jay5_user',n);loadProfile();alert('Welcome '+n+' 🔥');}}
+function loadProfile(){const n=localStorage.getItem('jay5_user')||'JAY5 User';$('profileName').textContent=n;$('profileUser').textContent='@'+n.toLowerCase().replace(/[^a-z0-9]/g,'');$('coins').textContent=localStorage.getItem('jay5_coins')||0;}
+function dailySpin(){const today=new Date().toDateString();if(localStorage.getItem('jay5_spin')===today)return alert('🎁 Already spun today, come tomorrow');const win=[10,20,50,100,200][Math.floor(Math.random()*5)];const total=Number(localStorage.getItem('jay5_coins')||0)+win;localStorage.setItem('jay5_coins',total);localStorage.setItem('jay5_spin',today);loadProfile();alert('🎉 You won '+win+' coins! Total: '+total);}
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+function installApp(){if(installPrompt)installPrompt.prompt();else alert('Browser menu → Add to Home screen');}
+async function loadCmds(){try{const d=await(await fetch('/commands')).json();allCmds=Object.values(d).flat();}catch(e){allCmds=['menu','ping','play','video','ai','voice'];}filterCmds();}
+function filterCmds(){const q=($('searchCmd').value||'').toLowerCase();$('cmdList').innerHTML=allCmds.filter(c=>c.includes(q)).map(c=>'<span>.'+c+'</span>').join('');}
+loadStatus();loadCmds();refreshBots();loadProfile();setInterval(loadStatus,15000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');
 </script>
 </body>
