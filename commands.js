@@ -216,9 +216,7 @@ async function handleCommand(sock, msg, text, ctx = {}) {
     return reply('🔗 Deploy on JAY5-MD website.\nPair code: *RYANJAY5*\nFree: 4 bots\nPremium: 8 bots\nTelegram: t.me/jay5bbot');
   }
 
-  if (category === 'sticker') {
-    return reply('🖼️ Reply to an image with *.sticker*');
-  }
+  if (category === 'sticker') return reply('🖼️ Reply to an image with *.sticker*');
 
   if (category === 'anime') {
     return sock.sendMessage(jid, {
