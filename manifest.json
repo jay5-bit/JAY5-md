@@ -1,0 +1,19 @@
+{
+  "name": "JAY5-MD V4",
+  "short_name": "JAY5-MD",
+  "description": "Free WhatsApp Bot, deploy up to 4 bots free or 8 bots premium",
+  "start_url": "/#home",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030605",
+  "theme_color": "#00ff88",
+  "icons": [
+    {
+      "src": "/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
