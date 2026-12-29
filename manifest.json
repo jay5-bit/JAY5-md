@@ -1,25 +1,15 @@
 {
-  "name": "JAY5-MD V4",
-  "short_name": "JAY5-MD",
-  "description": "Deploy JAY5-MD V4 Free WhatsApp Bot - 469 commands",
+  "name": "𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜",
+  "short_name": "𝕁𝔸𝕐𝟝-𝕄𝔻",
+  "description": "Deploy 𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜 Free WhatsApp Bot",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#050505",
-  "theme_color": "#00ff88",
+  "theme_color": "#a855f7",
   "icons": [
-    {
-      "src": "/icon.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
-    }
+    { "src": "/icon.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/icon.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
   ]
 }
