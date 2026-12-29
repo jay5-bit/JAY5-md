@@ -43,6 +43,7 @@ input,select{width:100%;padding:21px;border-radius:16px;border:1px solid #333;ba
 .generate{width:100%;border:0;border-radius:18px;padding:23px;color:#fff;font-size:21px;font-weight:950;background:linear-gradient(90deg,#ff1744,#7c4dff,#2979ff)}
 .result{margin-top:16px;padding:16px;border-radius:14px;background:#00ff8812;border:1px solid #00ff8855;text-align:center;line-height:1.6;display:none}
 .code{font-size:34px;font-weight:950;letter-spacing:3px;color:#00ff88}
+.copyBtn{margin:12px 0;padding:14px 24px;border:0;border-radius:14px;background:linear-gradient(90deg,#00c853,#00b0ff);color:#fff;font-size:17px;font-weight:900}
 .page{display:none}
 .page.active{display:block}
 #home.active{display:flex;flex-direction:column;min-height:calc(100dvh - 202px);gap:16px}
@@ -164,6 +165,11 @@ window.scrollTo({top:0,behavior:'smooth'});refreshBots();
 }
 function setMode(m){mode=m;pairBtn.classList.toggle('active',m==='pair');qrBtn.classList.toggle('active',m==='qr');if(m==='qr')showResult('▦ QR coming soon. Use Pair code.')}
 function showResult(h){result.style.display='block';result.innerHTML=h}
+async function copyCode(){
+const code=document.getElementById('pairCode').textContent.trim();
+try{await navigator.clipboard.writeText(code);alert('✅ Code copied: '+code)}
+catch{prompt('Copy your code:',code)}
+}
 async function deployBot(){
 const num=number.value.replace(/\D/g,'');
 if(num.length<10)return showResult('❌ Enter number with country code');
@@ -176,7 +182,7 @@ localStorage.setItem('jay5_number',num);
 let bots=JSON.parse(localStorage.getItem('jay5_bots')||'[]');
 if(!bots.includes(num))bots.push(num);
 localStorage.setItem('jay5_bots',JSON.stringify(bots));
-showResult('✅ Enter this code in WhatsApp<br><span class="code">'+d.code+'</span><br>WhatsApp → Linked devices → Link with phone number');
+showResult('✅ Enter this code in WhatsApp<br><span class="code" id="pairCode">'+d.code+'</span><br><button class="copyBtn" onclick="copyCode()">📋 Copy Code</button><br>WhatsApp → Linked devices → Link with phone number');
 loadStatus();
 }catch(e){showResult('❌ Server error, try again')}
 }
