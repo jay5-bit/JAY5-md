@@ -1,7 +1,7 @@
 {
   "name": "jay5-md",
-  "version": "2.0.0",
-  "type": "module",
+  "version": "4.0.0",
+  "description": "JAY5-MD V4 Free WhatsApp Bot - 469 commands, 500 users, free 4 bots, premium 8 bots",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
@@ -10,8 +10,15 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "^6.7.0",
+    "@whiskeysockets/baileys": "^6.7.18",
     "express": "^4.19.2",
-    "pino": "^9.0.0"
-  }
+    "pino": "^9.5.0"
+  },
+  "keywords": [
+    "whatsapp-bot",
+    "jay5-md",
+    "baileys"
+  ],
+  "author": "Jay5",
+  "license": "MIT"
 }
