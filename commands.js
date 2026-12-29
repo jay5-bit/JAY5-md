@@ -8,13 +8,13 @@ const raw = {
   logo: 'logo neon glitch hacker matrix fire water ice gold silver diamond rainbow galaxy space cyber punk anime cartoon gaming esport dragon wolf lion tiger skull crown king queen royal luxury vintage retro graffiti tattoo signature text3d chrome metallic crystal glass smoke lightning thunder flame frozen ocean forest desert sunset night neon2 glow shadow outline gradient pastel dark light pink blue green red purple black white',
   group: 'kick add promote demote tagall hidetag groupinfo grouplink revoke setname setdesc setpp welcome goodbye antilink antispam antibot mute unmute lock unlock warn warnings resetwarn delete purge poll vote announce rules admins members invite leave join approve reject slowmode',
   tools: 'calc calculator qr qrcode shorten url weather time date translate2 currency convert unit password uuid hash encode decode base64 binary hex reverse uppercase lowercase count wordcount screenshot webshot whois ip lookup dns pingweb speedtest ocr readqr barcode temp email fakeinfo age bmi percentage loan interest discount tip split',
-  fun: 'ship aura joke meme quote fact dare truth compliment2 roast2 rate simp gay lesbian couple marry divorce kiss hug slap punch kick2 bite poke tickle cry laugh dance sing rap freestyle story2 riddle puzzle quiz trivia guess number dice coin flip8ball magicball fortune luck mood vibe cringe sigma alpha beta rizz charisma iq eq beauty cute handsome smart funny',
+  fun: 'ship aura joke meme quote fact dare truth compliment2 roast2 rate simp couple marry divorce kiss hug slap punch bite poke tickle cry laugh dance sing rap freestyle story2 riddle puzzle quiz trivia guess number dice coin flip8ball magicball fortune luck mood vibe cringe sigma alpha beta rizz charisma iq eq beauty cute handsome smart funny',
   search: 'google search wiki wikipedia image2 images news weather2 movie2 anime2 manga lyrics2 recipe job price crypto bitcoin forex stock football score lyrics3 book author quote2 definition synonym antonym translate3 map place hotel flight',
   sticker: 'sticker s stickermeme meme2 emojimix attp ttp stickertext removebg toimg tovideo togif stickerpack steal take wm crop circle rounded blur sharpen enhance upscale colorize',
   owner: 'addprem delprem listprem premiumusers broadcast bc restart shutdown update backup session sessions users online stats ban unban block unblock setprefix setbotname setowner mode public private autoreact autoread autotyping',
   premium: 'premium buy redeem coins balance daily claim referral mybots slots upgrade vip gold diamond2 pro unlimited priority',
   link: 'pair link unlink qr2 session2 connect disconnect reconnect deletebot mybot botstatus server servers free slots2',
-  anime: 'anime3 waifu neko husbando loli cosplay manga2 naruto onepiece dragonball bleach attackontitan demonslayer jujutsu chainsawman spyfamily pokemon pikachu goku luffy zoro sanji nami hinata sakura itachi madara kakashi gojo sukuna',
+  anime: 'anime3 waifu neko husbando cosplay manga2 naruto onepiece dragonball bleach attackontitan demonslayer jujutsu chainsawman spyfamily pokemon pikachu goku luffy zoro sanji nami hinata sakura itachi madara kakashi gojo sukuna',
   game: 'game tictactoe chess checkers ludo snake hangman wordle mathquiz flagquiz capitals rps rock paper scissors slots3 casino blackjack poker roulette lottery scratch treasure dungeon battle fight duel race',
   economy: 'wallet bank deposit withdraw transfer rob work mine fish hunt farm shop buy2 sell inventory item potion sword shield armor level xp rank leaderboard profile2'
 };
@@ -32,12 +32,9 @@ for (const [name, count] of Object.entries(counts)) {
   while (list.length < count) list.push(name + (++i));
   CATS[name] = list;
 }
-// Total = 469 commands
 
 const premiumFile = path.join(__dirname, 'premium.json');
-const loadPremium = () => {
-  try { return JSON.parse(fs.readFileSync(premiumFile)); } catch { return []; }
-};
+const loadPremium = () => { try { return JSON.parse(fs.readFileSync(premiumFile)); } catch { return []; } };
 const savePremium = list => fs.writeFileSync(premiumFile, JSON.stringify(list, null, 2));
 const senderOf = msg => (msg.key.participant || msg.key.remoteJid || '').split('@')[0].split(':')[0];
 const isPremium = num => loadPremium().includes(num);
@@ -84,13 +81,13 @@ async function handleCommand(sock, msg, text, ctx = {}) {
     return reply(menu);
   }
 
-  if (['ping', 'speed'].includes(cmd)) {
+  if (['ping','speed'].includes(cmd)) {
     const start = Date.now();
     await reply('🏓 Pong!');
     return reply('⚡ Speed: ' + (Date.now() - start) + 'ms');
   }
 
-  if (['alive', 'bot', 'info'].includes(cmd)) {
+  if (['alive','bot','info'].includes(cmd)) {
     return reply('✅ *JAY5-MD V4 Online*\n\nCommands: 469\nFree: 4 bots, 500MB\nPremium: 8 bots, 2GB\nTelegram: t.me/Jay5mdbot');
   }
 
@@ -98,19 +95,18 @@ async function handleCommand(sock, msg, text, ctx = {}) {
     return reply('👑 *Owner*\nTelegram: t.me/Jay5mdbot\nFree bot channel: t.me/jay5bbot');
   }
 
-  if (['uptime', 'runtime'].includes(cmd)) {
+  if (['uptime','runtime'].includes(cmd)) {
     const mins = Math.floor((ctx.uptime || 0) / 60000);
     return reply('⏰ Uptime: ' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm');
   }
 
-  if (category === 'ai' && !['imagine', 'image', 'dalle', 'flux', 'sora'].includes(cmd)) {
+  if (category === 'ai' && !['imagine','image','dalle','flux','sora'].includes(cmd)) {
     if (!q) return reply('Usage: .' + cmd + ' your question');
     await reply('🤖 Thinking...');
-    try { return reply(await aiText(q)); }
-    catch { return reply('❌ AI busy, try again'); }
+    try { return reply(await aiText(q)); } catch { return reply('❌ AI busy, try again'); }
   }
 
-  if (['imagine', 'image', 'dalle', 'flux', 'sora'].includes(cmd) || category === 'logo') {
+  if (['imagine','image','dalle','flux','sora'].includes(cmd) || category === 'logo') {
     const prompt = category === 'logo'
       ? (q || 'JAY5') + ' text logo, ' + cmd + ' style, neon green, dark background, professional'
       : q;
@@ -124,12 +120,7 @@ async function handleCommand(sock, msg, text, ctx = {}) {
 
   if (category === 'download') {
     if (!q) return reply('Usage: .' + cmd + ' link or name\n\nFree limit: 500MB\nPremium limit: 2GB');
-    return reply(
-      '⬇️ *Download Request*\n\nType: ' + cmd +
-      '\nQuery: ' + q +
-      '\nLimit: ' + (premium ? '2GB 👑' : '500MB 🆓') +
-      '\n\nDownloader API connecting in next update. Send direct media link for fastest result.'
-    );
+    return reply('⬇️ *Download Request*\n\nType: ' + cmd + '\nQuery: ' + q + '\nLimit: ' + (premium ? '2GB 👑' : '500MB 🆓'));
   }
 
   if (cmd === 'tagall' || cmd === 'hidetag') {
@@ -144,11 +135,11 @@ async function handleCommand(sock, msg, text, ctx = {}) {
     }, { quoted: msg });
   }
 
-  if (['kick', 'add', 'promote', 'demote'].includes(cmd)) {
+  if (['kick','add','promote','demote'].includes(cmd)) {
     if (!jid.endsWith('@g.us')) return reply('Group only');
     const num = q.replace(/\D/g, '');
     if (!num) return reply('Usage: .' + cmd + ' 2567XXXXXXXX');
-    const action = { kick: 'remove', add: 'add', promote: 'promote', demote: 'demote' }[cmd];
+    const action = { kick:'remove', add:'add', promote:'promote', demote:'demote' }[cmd];
     await sock.groupParticipantsUpdate(jid, [num + '@s.whatsapp.net'], action);
     return reply('✅ Done: ' + cmd + ' ' + num);
   }
@@ -156,16 +147,16 @@ async function handleCommand(sock, msg, text, ctx = {}) {
   if (cmd === 'groupinfo') {
     if (!jid.endsWith('@g.us')) return reply('Group only');
     const meta = await sock.groupMetadata(jid);
-    return reply('👥 *' + meta.subject + '*\nMembers: ' + meta.participants.length + '\nID: ' + jid);
+    return reply('👥 *' + meta.subject + '*\nMembers: ' + meta.participants.length);
   }
 
-  if (['calc', 'calculator'].includes(cmd)) {
+  if (['calc','calculator'].includes(cmd)) {
     if (!/^[0-9+\-*/(). %]+$/.test(q)) return reply('Usage: .calc 5*5+10');
     try { return reply('🧮 ' + q + ' = ' + Function('return (' + q + ')')()); }
     catch { return reply('❌ Wrong calculation'); }
   }
 
-  if (['qr', 'qrcode'].includes(cmd)) {
+  if (['qr','qrcode'].includes(cmd)) {
     if (!q) return reply('Usage: .qr text or link');
     return sock.sendMessage(jid, {
       image: { url: 'https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=' + encodeURIComponent(q) },
@@ -184,10 +175,10 @@ async function handleCommand(sock, msg, text, ctx = {}) {
   if (category === 'fun') {
     if (cmd === 'joke') return reply(pick([
       '😂 Why did the phone go to school? To improve its contacts.',
-      '😂 I told my computer I needed a break. Now it will not stop sending KitKat ads.',
-      '😂 Why do programmers hate nature? Too many bugs.'
+      '😂 Why do programmers hate nature? Too many bugs.',
+      '😂 I told my computer I needed a break. Now it sends KitKat ads.'
     ]));
-    if (cmd === 'ship') return reply('❤️ Ship: ' + percent() + '%\n' + (q || 'You two') + ' match energy is strong.');
+    if (cmd === 'ship') return reply('❤️ Ship: ' + percent() + '%\n' + (q || 'You two'));
     if (cmd === 'aura') return reply('✨ Aura: ' + (percent() * 100) + ' points');
     return reply('🎉 *' + cmd.toUpperCase() + '*\nResult: ' + percent() + '%\n' + (q || '@' + sender));
   }
@@ -197,15 +188,15 @@ async function handleCommand(sock, msg, text, ctx = {}) {
     return reply('🔎 *Search:* ' + q + '\nhttps://www.google.com/search?q=' + encodeURIComponent(q));
   }
 
-  if (cmd === 'premium' || cmd === 'buy' || cmd === 'upgrade') {
+  if (['premium','buy','upgrade'].includes(cmd)) {
     return reply('👑 *JAY5 Premium*\n\nFree: 4 bots, 500MB\nPremium: 8 bots, 2GB\n\nBuy: t.me/Jay5mdbot');
   }
 
-  if (cmd === 'mybots' || cmd === 'slots' || cmd === 'mybot') {
-    return reply('🤖 Your bot limit: ' + (premium ? '8 👑 Premium' : '4 🆓 Free') + '\nCheck website Profile page for deployed bots.');
+  if (['mybots','slots','mybot'].includes(cmd)) {
+    return reply('🤖 Your bot limit: ' + (premium ? '8 👑 Premium' : '4 🆓 Free'));
   }
 
-  if (['addprem', 'delprem'].includes(cmd)) {
+  if (['addprem','delprem'].includes(cmd)) {
     if (sender !== ctx.owner && sender !== ctx.botNumber) return reply('Owner only');
     const num = q.replace(/\D/g, '');
     if (!num) return reply('Usage: .' + cmd + ' 2567XXXXXXXX');
@@ -221,12 +212,12 @@ async function handleCommand(sock, msg, text, ctx = {}) {
     return reply('👑 Premium users: ' + list.length + '\n' + list.join('\n'));
   }
 
-  if (['pair', 'link', 'connect', 'deploy'].includes(cmd)) {
-    return reply('🔗 Deploy your free bot on JAY5-MD website.\nPair code: *RYANJAY5*\nFree: 4 bots\nPremium: 8 bots\nTelegram: t.me/jay5bbot');
+  if (['pair','link','connect','deploy'].includes(cmd)) {
+    return reply('🔗 Deploy on JAY5-MD website.\nPair code: *RYANJAY5*\nFree: 4 bots\nPremium: 8 bots\nTelegram: t.me/jay5bbot');
   }
 
   if (category === 'sticker') {
-    return reply('🖼️ Reply to an image with *.sticker*\nSticker engine connecting in next update.');
+    return reply('🖼️ Reply to an image with *.sticker*');
   }
 
   if (category === 'anime') {
@@ -237,10 +228,10 @@ async function handleCommand(sock, msg, text, ctx = {}) {
   }
 
   if (category === 'game' || category === 'economy') {
-    return reply('🎮 *' + cmd.toUpperCase() + '*\nYou got: ' + percent() + ' points\nCoins: ' + (percent() * 10) + ' 🪙');
+    return reply('🎮 *' + cmd.toUpperCase() + '*\nPoints: ' + percent() + '\nCoins: ' + (percent() * 10) + ' 🪙');
   }
 
-  return reply('✅ *.' + cmd + '* active\nCategory: ' + category + '\n' + (q ? 'Input: ' + q : 'Type .menu for all commands'));
+  return reply('✅ *.' + cmd + '* active\nCategory: ' + category + '\n' + (q ? 'Input: ' + q : 'Type .menu'));
 }
 
 module.exports = { handleCommand, CATS };
