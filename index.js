@@ -52,13 +52,9 @@ app.get('/pair', async (req, res) => {
 
   let old = sessions.get(num);
   if (old?.connected) return res.json({ error: 'Already linked' });
-
-  if (!old && sessions.size >= MAX_ONLINE) {
-    return res.json({ error: 'Server full. Try again later.' });
-  }
+  if (!old && sessions.size >= MAX_ONLINE) return res.json({ error: 'Server full. Try again later.' });
 
   try {
-    // Kill old unregistered session so old code cannot conflict
     if (old) {
       try { old.sock.end(); } catch {}
       sessions.delete(num);
@@ -68,7 +64,6 @@ app.get('/pair', async (req, res) => {
 
     const s = await startBot(num);
 
-    // Wait until websocket is really open
     for (let i = 0; i < 30; i++) {
       if (s.sock.ws?.readyState === 1) break;
       await new Promise(r => setTimeout(r, 500));
@@ -140,8 +135,6 @@ async function startBot(number) {
       console.log('Closed:', number, code, 'registered:', registered);
       sessions.delete(number);
 
-      // IMPORTANT: do not reconnect unregistered pairing socket.
-      // Reconnecting kills RYANJAY5 code.
       if (!registered) {
         fs.rmSync(folder, { recursive: true, force: true });
         return;
