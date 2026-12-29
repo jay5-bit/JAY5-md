@@ -1,67 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JAY5-MD</title>
+<title>JAY5-MD V2</title>
 <style>
-*{box-sizing:border-box;font-family:monospace}
-body{margin:0;background:#020402;color:#00ff66;padding:20px}
-.box{border:1px solid #00ff66;border-radius:16px;padding:20px;margin:16px auto;max-width:520px;box-shadow:0 0 25px #00ff6644;background:#061006}
-h1{text-align:center;font-size:42px;margin:5px;text-shadow:0 0 18px #00ff66}
-.center{text-align:center}.online{color:#00ff66;font-weight:bold}
-button,input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:1px solid #00ff66;background:#000;color:#00ff66;font-size:16px}
-button{background:#00ff66;color:#000;font-weight:bold}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu button{background:#000;color:#00ff66}
-small{color:#8affb0}
-</style>
-</head>
-<body>
-<div class="box center">
-<small>> SYSTEM ONLINE_</small>
-<h1>JAY5-MD</h1>
-<p>WhatsApp Bot Panel</p>
-<p class="online">● ONLINE</p>
-<div class="menu">
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('pair')">🔗 Pair Bot</button>
-<button onclick="show('settings')">⚙️ Bot Settings</button>
-<button onclick="show('more')">⋯ More</button>
-</div>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#020604;color:#fff;padding:18px 18px 95px;background-image:radial-gradient(circle at top,#063d1e,transparent 55%)}
+.page{display:none}.active{display:block}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;font-size:20px}.logo span{color:#22ff66}
+.online{border:1px solid #22ff66;color:#22ff66;padding:7px 12px;border-radius:20px;font-size:12px}
+.small{color:#22ff66;font-family:monospace;margin-top:35px}
+h1{font-size:46px;margin:8px 0;line-height:1}h1 span{color:#22ff66}
+p{color:#b7c9bc;line-height:1.5}
+.card{border:1px solid #14532d;background:rgba(5,20,12,.9);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 0 25px rgba(34,255,102,.12)}
+.stats{display:flex;justify-content:space-between;text-align:center}.stats b{font-size:22px;display:block}.stats small{color:#8aa893}
+button{width:100%;padding:16px;border:0;border-radius:12px;background:#22c55e;color:#001b08;font-size:16px;font-weight:bold;margin:7px 0}
+.ghost{background:#07130b;color:#fff;border:1px solid #22ff66}
+input{width:100%;padding:16px;border-radius:12px;border:1px solid #22ff66;background:#000;color:#fff;font-size:17px}
+.price{font-size:36px;font-weight:bold}.green{color:#22ff66}
+li{margin:9px 0;color:#cfe8d5}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#031108;border-top:1px solid #14532d;display:flex;padding:10px 0;z-index:9}
+.nav div{flex:1;text-align:center;color:#8aa893;font-size:12px}.nav .on{color:#22ff66;font-weight:bold}
+.chat{background:#0b141a;border-radius:14px;padding:14px}.bubble{background:#005c4b;padding:12px;border-radius:12px;margin:10px 0}
+</style></head><body>
+
+<div id="home" class="page active">
+<div class="top"><div class="logo">JAY5<span>-MD</span><br><small>V2 WHATSAPP BOT</small></div><div class="online">● ONLINE</div></div>
+<div class="small">// DEPLOYED ON RENDER</div>
+<h1>JAY5 <span>MD BOT_</span></h1>
+<p>The ultimate WhatsApp bot for group management, automation & fun. Fast. Secure. Always online.</p>
+<div class="card"><b class="green">● Bot Status: ONLINE</b><br><br>
+<div class="stats"><div><b>99.8%</b><small>Uptime</small></div><div><b>~0.8s</b><small>Response</small></div><div><b>12,400+</b><small>Users</small></div></div></div>
+<button onclick="show('pair',1)">🔗 Pair Bot / Add to WhatsApp →</button>
+<button class="ghost" onclick="show('more',3)">&lt;/&gt; View Commands</button>
+<div class="card chat"><b>JAY5-MD Bot <span class="green">● online</span></b>
+<div class="bubble">⚡ JAY5-MD is Online!<br>Type .menu to see all commands.</div>
+<div class="bubble">╭─ JAY5 MENU<br>│ Group Tools<br>│ Downloaders<br>│ AI & Fun<br>│ Stickers • Games<br>╰─ and 120+ more...</div></div>
+
+<div class="small" style="text-align:center">// CHOOSE YOUR</div>
+<h2 style="text-align:center">FREE vs <span class="green">PREMIUM</span></h2>
+<div class="card"><h3>FREE</h3><div class="price">$0 <small>/ forever</small></div>
+<ul><li>✅ Basic Commands (50+)</li><li>✅ Group Moderation</li><li>✅ Sticker Maker</li><li>✅ Daily Limit 100/day</li><li>❌ HD Downloaders</li><li>❌ No Ads</li></ul>
+<button class="ghost" onclick="show('pair',1)">Start Free</button></div>
+<div class="card" style="border-color:#22ff66"><h3>👑 PREMIUM</h3><div class="price green">$4.99 <small>/ month</small></div>
+<ul><li>✅ All Commands (170+)</li><li>✅ HD Downloaders</li><li>✅ Unlimited AI Chat</li><li>✅ Anti-Spam & Anti-Link</li><li>✅ No Daily Limit</li><li>✅ Priority Support</li></ul>
+<button onclick="location.href='https://wa.me/256753799497'">Upgrade to Premium →</button></div>
+<div class="card"><b>Need help or want Premium?</b><p>Contact owner directly on WhatsApp.</p>
+<button onclick="location.href='https://wa.me/256753799497'">Contact Owner →</button></div>
+<p style="text-align:center">© 2026 JAY5-MD • Built for WhatsApp 💚</p>
 </div>
 
-<div class="box" id="home">
-<h2>> HOME</h2>
-<p>✅ Free: menu, ping, sticker, alive</p>
-<p>👑 Premium: autoreact, chatbot, ban/unban, anti-bug</p>
-<button onclick="location.href='https://wa.me/256XXXXXXXXX'">Contact Owner</button>
-</div>
-
-<div class="box" id="pair" style="display:none">
-<h2>> PAIR BOT</h2>
+<div id="pair" class="page"><h2>🔗 Pair Bot</h2><div class="card">
+<p>Enter number with country code, no +</p>
 <input id="num" placeholder="2567XXXXXXXX">
-<button onclick="alert('Pairing connects tomorrow')">Get Pairing Code</button>
-</div>
+<button onclick="pair()">Get Pair Code</button>
+<h1 id="code" class="green" style="font-size:34px;text-align:center"></h1>
+<p id="msg"></p></div></div>
 
-<div class="box" id="settings" style="display:none">
-<h2>> BOT SETTINGS</h2>
-<input placeholder="Bot Number">
-<input type="password" placeholder="Password">
-<button onclick="alert('Login connects tomorrow')">Sign In</button>
-</div>
+<div id="settings" class="page"><h2>⚙️ Settings</h2>
+<div class="card">Prefix: <b>.</b><br><br>Mode: Public<br><br>Auto View Status: ON<br><br>Anti-Link: ON</div></div>
 
-<div class="box" id="more" style="display:none">
-<h2>> MORE</h2>
-<button>👥 Community</button>
-<button>👑 Buy Premium</button>
-<button>⬇️ Download</button>
-</div>
+<div id="more" class="page"><h2>⋯ Commands / More</h2>
+<div class="card">.menu<br><br>.ping<br><br>.sticker<br><br>.play<br><br>.ai<br><br>.tagall<br><br>.owner</div></div>
+
+<div class="nav">
+<div class="on" onclick="show('home',0)">🏠<br>Home</div>
+<div onclick="show('pair',1)">🔗<br>Pair Bot</div>
+<div onclick="show('settings',2)">⚙️<br>Settings</div>
+<div onclick="show('more',3)">⋯<br>More</div></div>
 
 <script>
-function show(id){
-['home','pair','settings','more'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')
-}
-</script>
-</body>
-</html>
+function show(id,n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav div').forEach((d,i)=>d.classList.toggle('on',i==n));window.scrollTo(0,0)}
+async function pair(){let n=document.getElementById('num').value.replace(/\D/g,'');let m=document.getElementById('msg');if(n.length<10){m.innerText='Enter correct number';return}m.innerText='Connecting...';try{let r=await fetch('/pair?number='+n);let d=await r.json();document.getElementById('code').innerText=d.code||'ERROR';m.innerText=d.message||'WhatsApp > Linked Devices > Link with phone number'}catch(e){m.innerText='Server not connected yet, next step we fix index.js'}}
+</script></body></html>
