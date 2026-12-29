@@ -52,7 +52,7 @@ app.get('/pair', async (req, res) => {
   let s = sessions.get(num);
   if (s?.connected) return res.json({ error: 'Already linked' });
   if (!s && sessions.size >= MAX_ONLINE) {
-    return res.json({ error: 'Server full. Try again later or upgrade server.' });
+    return res.json({ error: 'Server full. Try again later.' });
   }
 
   try {
@@ -149,7 +149,6 @@ async function startBot(number) {
   return session;
 }
 
-// Restore saved bots, limited so Render free does not crash
 (async () => {
   const dir = path.join(__dirname, 'sessions');
   const saved = fs.readdirSync(dir).filter(x => /^\d+$/.test(x)).slice(0, MAX_ONLINE);
