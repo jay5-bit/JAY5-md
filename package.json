@@ -14,11 +14,6 @@
     "express": "^4.19.2",
     "pino": "^9.5.0"
   },
-  "keywords": [
-    "whatsapp-bot",
-    "jay5-md",
-    "baileys"
-  ],
   "author": "Jay5",
   "license": "MIT"
 }
