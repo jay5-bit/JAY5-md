@@ -1,91 +1,159 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JAY5-MD | Free WhatsApp Bot</title>
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#00ff88">
+<title>JAY5-MD V4</title><link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#00ff88">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#030605;color:#fff}
-.wrap{max-width:560px;margin:auto;padding:16px}
-.hero{text-align:center;padding:24px 10px;background:radial-gradient(circle at top,#00ff8833,transparent 65%)}
-.logo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #00ff88;box-shadow:0 0 35px #00ff88}
-h1{font-size:42px;margin:12px 0 4px;color:#00ff88;letter-spacing:2px}
-.sub{color:#bbb}.online{color:#00ff88;font-weight:bold}
-.card{background:#0b120e;border:1px solid #00ff8844;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 0 20px #00ff8815}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{text-align:center}.num{font-size:26px;color:#00ff88;font-weight:bold}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#030605;color:#fff;padding-bottom:82px}
+.wrap{max-width:560px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+.hero{text-align:center;padding:22px 8px;background:radial-gradient(circle at top,#00ff8833,transparent 65%)}
+.logo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #00ff88;box-shadow:0 0 35px #00ff88}
+h1{font-size:38px;margin:10px 0 4px;color:#00ff88}.sub{color:#bbb}.online{color:#00ff88;font-weight:bold}
+.card{background:#0b120e;border:1px solid #00ff8844;border-radius:20px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{text-align:center}
+.num{font-size:24px;color:#00ff88;font-weight:bold}
 input,button,a.btn{width:100%;padding:15px;border-radius:14px;border:0;margin:7px 0;font-size:16px;display:block;text-align:center;text-decoration:none}
-input{background:#142019;color:#fff}button,.btn{background:#00ff88;color:#000;font-weight:bold;cursor:pointer}
+input{background:#142019;color:#fff}button,.btn{background:#00ff88;color:#000;font-weight:bold}
 .alt{background:#142019!important;color:#00ff88!important;border:1px solid #00ff88!important}
 .code{font-size:36px;letter-spacing:5px;text-align:center;color:#00ff88;font-weight:bold;padding:14px;background:#000;border-radius:14px;border:1px dashed #00ff88}
-.cmd{padding:9px;border-bottom:1px solid #ffffff18}.small{color:#aaa;font-size:13px;text-align:center}
-.term{background:#000;color:#00ff88;font-family:monospace;padding:14px;border-radius:14px;min-height:74px}
+.small{color:#aaa;font-size:13px;text-align:center}.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ffffff18}
+.term{background:#000;color:#00ff88;font-family:monospace;padding:14px;border-radius:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#07100bf2;border-top:1px solid #00ff8855;display:flex;z-index:9}
+nav button{flex:1;background:none;color:#fff;font-size:11px;padding:9px 1px;margin:0;border-radius:0}
+nav button.on{color:#00ff88}
 </style></head><body><div class="wrap">
-<div class="hero">
-<img class="logo" src="/icon.jpg" onerror="this.src='https://image.pollinations.ai/prompt/JAY5-MD%20neon%20green%20WhatsApp%20bot%20logo%20dark'">
-<h1>JAY5-MD</h1><div class="sub">Free WhatsApp Bot • 469 Commands</div>
-<p class="online">● <span id="status">Checking server...</span></p>
-<button onclick="document.getElementById('pairbox').scrollIntoView()">🔗 PAIR CODE</button>
-<button class="alt" onclick="alert('QR coming in multi-user update. Use Pair Code RYANJAY5')">📷 QR CODE</button>
-</div>
 
+<section class="page" id="home">
+<div class="hero"><img class="logo" src="/icon.jpg" onerror="this.src='https://image.pollinations.ai/prompt/JAY5-MD%20neon%20green%20WhatsApp%20bot%20logo%20dark'">
+<h1>JAY5-MD V4</h1><div class="sub">Free WhatsApp Bot • Deploy in 1 minute</div>
+<p class="online">● <span id="status">Checking...</span></p>
+<button onclick="go('deploy')">🚀 Deploy Your Bot</button>
+<button class="alt" onclick="go('manage')">⚙️ Manage Bot</button></div>
 <div class="grid">
-<div class="card stat"><div class="num" id="users">0/500</div>Users Online</div>
+<div class="card stat"><div class="num" id="users">0/500</div>Bots Paired</div>
+<div class="card stat"><div class="num" id="mybotsHome">0/4</div>My Bots</div>
+<div class="card stat"><div class="num" id="today">0</div>Paired Today</div>
+<div class="card stat"><div class="num" id="slots">500</div>Free Slots</div>
 <div class="card stat"><div class="num">469</div>Commands</div>
-<div class="card stat"><div class="num" id="uptime">0m</div>Uptime</div>
-<div class="card stat"><div class="num">FREE</div>Bot Price</div>
-</div>
+<div class="card stat"><div class="num" id="uptime">0m</div>Uptime</div></div>
+<div class="card"><h3>📢 Announcement</h3><p>Free users: 4 bots. Premium users: 8 bots.</p>
+<button class="alt" onclick="go('community')">Join Community</button></div>
+</section>
 
-<div class="card"><h3>🖥️ Select Server</h3>
-<button>🟢 Server 1 • Online</button>
-<button class="alt" onclick="alert('Server 2 coming soon')">⚪ Server 2 • Soon</button></div>
-
-<div class="card" id="pairbox"><h3>🔗 Pair Your Number</h3>
+<section class="page" id="deploy">
+<h1>🚀 Deploy</h1><div class="card"><h3>Choose how to link</h3>
+<button>🔗 Pair Code</button><button class="alt" onclick="alert('QR coming soon')">📷 QR Code</button>
 <input id="num" placeholder="2567XXXXXXXX" inputmode="numeric">
-<button onclick="pair()">GENERATE PAIR CODE</button>
+<button onclick="pair()">Get Pairing Code</button>
 <div class="code" id="code">RYANJAY5</div>
 <button class="alt" onclick="navigator.clipboard.writeText(document.getElementById('code').innerText)">📋 Copy Code</button>
 <p class="small">WhatsApp → Linked Devices → Link with phone number</p>
-<div class="term" id="term">> JAY5-MD terminal ready...</div></div>
+<p class="small">Your bots: <b id="deploycount">0 / 4</b></p>
+<div class="term" id="term">> Terminal ready...</div></div>
+<div class="card"><button class="alt" id="install">📲 Install JAY5-MD App</button></div>
+</section>
 
-<div class="card"><h3>🚀 Deploy JAY5-MD</h3>
-<a class="btn" href="https://render.com">Deploy on Render</a>
-<a class="btn alt" href="https://heroku.com">Deploy on Heroku</a>
-<a class="btn alt" href="https://koyeb.com">Deploy on Koyeb</a>
-<button class="alt" id="install">📲 Install JAY5-MD App</button></div>
+<section class="page" id="manage">
+<h1>⚙️ Manage</h1><div class="card"><h3>Sign in to your bot</h3>
+<input id="mnum" placeholder="Bot number 2567...">
+<input id="mpass" type="password" placeholder="8-character bot password">
+<button onclick="manage()">Open Dashboard</button><p class="small" id="mmsg"></p></div>
+<div class="card"><h3>My Bots <span id="managecount">0 / 4</span></h3><div id="managebots"></div></div>
+<div class="card"><h3>Bot Settings</h3>
+<div class="row"><span>Public Mode</span><b>ON</b></div>
+<div class="row"><span>Auto React</span><b>ON</b></div>
+<div class="row"><span>Anti Link</span><b>OFF</b></div>
+<div class="row"><span>Welcome Message</span><b>ON</b></div></div>
+</section>
 
-<div class="card"><h3>✈️ Telegram</h3>
-<a class="btn" href="https://t.me/Jay5mdbot">💬 Contact Me • @Jay5mdbot</a>
-<a class="btn alt" href="https://t.me/jay5bbot">🤖 Get Your Own Free Bot</a></div>
+<section class="page" id="community">
+<h1>👥 Community</h1>
+<div class="card"><h3>Join JAY5 Community</h3>
+<a class="btn" href="https://t.me/jay5bbot">✈️ Telegram Channel • Free Bot</a>
+<a class="btn alt" href="https://t.me/Jay5mdbot">💬 Contact Owner • @Jay5mdbot</a>
+<button class="alt" onclick="alert('WhatsApp channel link coming soon')">📢 WhatsApp Channel</button>
+<button class="alt" onclick="alert('WhatsApp group link coming soon')">👥 WhatsApp Group</button></div>
+<div class="card"><h3>🏆 Top Users</h3>
+<div class="row"><span>🥇 2567•••001</span><b>1000 coins</b></div>
+<div class="row"><span>🥈 2567•••002</span><b>850 coins</b></div>
+<div class="row"><span>🥉 2567•••003</span><b>700 coins</b></div></div>
+<div class="card"><h3>🟢 Online Users</h3><div id="userlist" class="small">Loading...</div></div>
+</section>
 
-<div class="card"><h3>👑 Premium</h3>
-<p>🆓 Free download: 500 MB<br>👑 Premium download: 2 GB<br>🎨 AI imagine, logos, downloaders, group tools</p>
+<section class="page" id="premium">
+<h1>👑 Premium</h1><div class="card">
+<p>🆓 Free: 4 bots, 500 MB download<br>👑 Premium: 8 bots, 2 GB download, priority server</p>
 <a class="btn" href="https://t.me/Jay5mdbot">Buy Premium</a></div>
+<div class="card"><h3>🎟️ Redeem Code</h3>
+<input id="redeem" placeholder="JAY5-XXXX-XXXX">
+<button onclick="alert('Redeem backend coming with multi-user update')">Redeem</button></div>
+</section>
 
-<div class="card"><h3>📋 Commands</h3>
-<input id="search" placeholder="Search command..." oninput="draw()">
-<div id="list"></div></div>
-
-<div class="card"><h3>👥 Connected Users</h3><div id="userlist" class="small">Loading...</div></div>
+<section class="page" id="profile">
+<h1>👤 Profile</h1><div class="card">
+<div class="row"><span>My Deployed Bots</span><b id="mybots">0 / 4</b></div>
+<div class="row"><span>Slots Left</span><b id="myslots">4</b></div>
+<div class="row"><span>Coins</span><b>0 🪙</b></div>
+<div class="row"><span>Premium</span><b id="premiumStatus">No</b></div>
+<div id="botlist"></div>
+<button onclick="navigator.clipboard.writeText(location.href+'#deploy');alert('Referral link copied')">🔗 Copy Referral Link</button>
+<button class="alt" onclick="document.getElementById('apikey').innerText='jay5_'+Math.random().toString(36).slice(2,18)">🔑 Create API Key</button>
+<p class="small" id="apikey"></p></div>
 <p class="small">JAY5-MD © 2026 • Made by Jay5</p>
-</div><script>
-let cats={};
-async function pair(){let n=document.getElementById('num').value.replace(/\D/g,'');
+</section>
+</div>
+
+<nav>
+<button data-p="home" onclick="go('home')">🏠<br>Home</button>
+<button data-p="deploy" onclick="go('deploy')">🚀<br>Deploy</button>
+<button data-p="manage" onclick="go('manage')">⚙️<br>Manage</button>
+<button data-p="community" onclick="go('community')">👥<br>Community</button>
+<button data-p="premium" onclick="go('premium')">👑<br>Premium</button>
+<button data-p="profile" onclick="go('profile')">👤<br>Profile</button>
+</nav>
+
+<script>
+let myBots=JSON.parse(localStorage.jay5Bots||'[]');
+let isPremium=localStorage.jay5Premium=='1';
+let maxBots=()=>isPremium?8:4;
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==p));
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p==p));location.hash=p;scrollTo(0,0);}
+function renderBots(){
+ let t=myBots.length+' / '+maxBots();
+ document.getElementById('mybots').innerText=t;
+ document.getElementById('mybotsHome').innerText=myBots.length+'/'+maxBots();
+ document.getElementById('deploycount').innerText=t;
+ document.getElementById('managecount').innerText=t;
+ document.getElementById('myslots').innerText=maxBots()-myBots.length;
+ document.getElementById('premiumStatus').innerText=isPremium?'Yes 👑':'No';
+ let h=myBots.map((n,i)=>'<div class="row"><span>🤖 Bot '+(i+1)+'</span><b>'+n+'</b></div>').join('')||'<p class="small">No bots deployed yet</p>';
+ document.getElementById('botlist').innerHTML=h;
+ document.getElementById('managebots').innerHTML=h;
+}
+async function pair(){
+ let n=document.getElementById('num').value.replace(/\D/g,'');
+ if(!myBots.includes(n)&&myBots.length>=maxBots())
+  return alert(isPremium?'Premium maximum 8 bots reached':'Free maximum 4 bots. Upgrade Premium for 8 bots.');
  document.getElementById('term').innerText='> Pairing '+n+' ...';
- let r=await fetch('/pair?number='+n),d=await r.json();
+ let d=await(await fetch('/pair?number='+n)).json();
  document.getElementById('code').innerText=d.code||'ERROR';
- document.getElementById('term').innerText='> '+(d.error||'Code ready. Enter RYANJAY5 in WhatsApp now.');}
-async function load(){try{let d=await(await fetch('/status')).json();
+ document.getElementById('term').innerText='> '+(d.error||'Enter RYANJAY5 in WhatsApp now.');
+ if(d.code&&!d.error&&!myBots.includes(n)){myBots.push(n);localStorage.jay5Bots=JSON.stringify(myBots);renderBots();}
+}
+function manage(){
+ let n=document.getElementById('mnum').value,p=document.getElementById('mpass').value;
+ document.getElementById('mmsg').innerText=(n&&p.length>=8)?'Dashboard backend coming with multi-user update':'Enter bot number + 8-character password';
+}
+async function load(){try{
+ let d=await(await fetch('/status')).json(),u=d.users||(d.connected?1:0);
  document.getElementById('status').innerText=d.connected?'Server Online':'Server Offline';
- document.getElementById('users').innerText=(d.users||(d.connected?1:0))+'/500';
+ document.getElementById('users').innerText=u+'/500';
+ document.getElementById('today').innerText=d.today||u;
+ document.getElementById('slots').innerText=500-u;
  document.getElementById('uptime').innerText=d.uptime||'0m';
- document.getElementById('userlist').innerText=(d.userList||[]).join('\n')||'No users shown';}catch{}}
-async function commands(){try{cats=await(await fetch('/commands')).json();}catch{}
- if(!Object.keys(cats).length)cats={main:['menu','ping','alive','owner'],ai:['ai','gpt','gemini','claude','imagine'],download:['tiktok','ig','play','ytmp4'],logo:['neon','glitch','logo'],fun:['ship','aura','joke'],link:['pair','link','qr','session']};draw();}
-function draw(){let s=document.getElementById('search').value.toLowerCase(),h='';
- for(let k in cats){let a=cats[k].filter(c=>c.includes(s));if(!a.length)continue;
- h+='<h4>'+k.toUpperCase()+' ('+a.length+')</h4>'+a.map(c=>'<div class="cmd">.'+c+'</div>').join('');}
- document.getElementById('list').innerHTML=h||'Not found';}
+ document.getElementById('userlist').innerText=(d.userList||[]).join('\n')||'No users shown';
+}catch{}}
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
-document.getElementById('install').onclick=async()=>{if(deferred)deferred.prompt();else alert('Chrome menu → Install app / Add to Home screen');};
+document.getElementById('install').onclick=()=>deferred?deferred.prompt():alert('Chrome menu → Install app');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
-load();commands();setInterval(load,5000);
+go(location.hash.slice(1)||'home');renderBots();load();setInterval(load,5000);
 </script></body></html>
