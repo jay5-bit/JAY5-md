@@ -1,235 +1,268 @@
-const fs = require('fs');
-const path = require('path');
+const yts = require('yt-search');
 
-const raw = {
-  main: 'menu ping alive owner bot info uptime runtime speed repo script support channel group telegram website panel deploy paircode qr donate',
-  ai: 'ai gpt chatgpt gemini claude llama mistral imagine image dalle flux sora ask explain translate summarize rewrite code debug story poem essay caption bio name idea advice roast compliment',
-  download: 'tiktok ig instagram facebook fb twitter x snapchat pinterest play song video ytmp3 ytmp4 youtube spotify soundcloud mediafire gdrive apk movie lyrics shazam wallpaper ringtone statusdl storydl reel shorts capcut threads reddit',
-  logo: 'logo neon glitch hacker matrix fire water ice gold silver diamond rainbow galaxy space cyber punk anime cartoon gaming esport dragon wolf lion tiger skull crown king queen royal luxury vintage retro graffiti tattoo signature text3d chrome metallic crystal glass smoke lightning thunder flame frozen ocean forest desert sunset night neon2 glow shadow outline gradient pastel dark light pink blue green red purple black white',
-  group: 'kick add promote demote tagall hidetag groupinfo grouplink revoke setname setdesc setpp welcome goodbye antilink antispam antibot mute unmute lock unlock warn warnings resetwarn delete purge poll vote announce rules admins members invite leave join approve reject slowmode',
-  tools: 'calc calculator qr qrcode shorten url weather time date translate2 currency convert unit password uuid hash encode decode base64 binary hex reverse uppercase lowercase count wordcount screenshot webshot whois ip lookup dns pingweb speedtest ocr readqr barcode temp email fakeinfo age bmi percentage loan interest discount tip split',
-  fun: 'ship aura joke meme quote fact dare truth compliment2 roast2 rate simp couple marry divorce kiss hug slap punch bite poke tickle cry laugh dance sing rap freestyle story2 riddle puzzle quiz trivia guess number dice coin flip8ball magicball fortune luck mood vibe cringe sigma alpha beta rizz charisma iq eq beauty cute handsome smart funny',
-  search: 'google search wiki wikipedia image2 images news weather2 movie2 anime2 manga lyrics2 recipe job price crypto bitcoin forex stock football score lyrics3 book author quote2 definition synonym antonym translate3 map place hotel flight',
-  sticker: 'sticker s stickermeme meme2 emojimix attp ttp stickertext removebg toimg tovideo togif stickerpack steal take wm crop circle rounded blur sharpen enhance upscale colorize',
-  owner: 'addprem delprem listprem premiumusers broadcast bc restart shutdown update backup session sessions users online stats ban unban block unblock setprefix setbotname setowner mode public private autoreact autoread autotyping',
-  premium: 'premium buy redeem coins balance daily claim referral mybots slots upgrade vip gold diamond2 pro unlimited priority',
-  link: 'pair link unlink qr2 session2 connect disconnect reconnect deletebot mybot botstatus server servers free slots2',
-  anime: 'anime3 waifu neko husbando cosplay manga2 naruto onepiece dragonball bleach attackontitan demonslayer jujutsu chainsawman spyfamily pokemon pikachu goku luffy zoro sanji nami hinata sakura itachi madara kakashi gojo sukuna',
-  game: 'game tictactoe chess checkers ludo snake hangman wordle mathquiz flagquiz capitals rps rock paper scissors slots3 casino blackjack poker roulette lottery scratch treasure dungeon battle fight duel race',
-  economy: 'wallet bank deposit withdraw transfer rob work mine fish hunt farm shop buy2 sell inventory item potion sword shield armor level xp rank leaderboard profile2'
+const BOT = '\u{1D541}\u{1D538}\u{1D550}\u{1D7DD}-\u{1D544}\u{1D53B} \u{1D54D}\u{1D7DC}';
+
+const list = {
+  main: ['menu','mymenu','ping','owner','alive','runtime'],
+  download: ['play','song','ytmp3','video','ytmp4','tiktok'],
+  ai: ['ai','gpt','voice','tts'],
+  settings: ['mode','autoview','autoreact','autotyping','setreact','settings'],
+  fun: ['joke','quote','fact','coin','dice']
 };
 
-const counts = {
-  main:20, ai:30, download:35, logo:60, group:40, tools:50,
-  fun:50, search:30, sticker:20, owner:25, premium:15,
-  link:15, anime:30, game:25, economy:24
-};
+function menuText() {
+  return `┏━━━❮ 💜🟣 *${BOT}* 🟣💜 ❯━━━┓
+┃ 👋 Welcome!
+┃ Prefix: *.*
+┃ Mode: Public / Private
+┗━━━❮ 💜 *MAIN* 💜 ❯━━━┛
 
-const CATS = {};
-for (const [name, count] of Object.entries(counts)) {
-  let list = [...new Set(raw[name].split(' '))].slice(0, count);
-  let i = 1;
-  while (list.length < count) list.push(name + (++i));
-  CATS[name] = list;
+╭─❮ *MAIN* ❯
+│ .menu
+│ .mymenu
+│ .ping
+│ .owner
+│ .alive
+│ .runtime
+╰──────────
+
+╭─❮ *DOWNLOAD* ❯
+│ .play <song name>
+│ .song <song name>
+│ .video <video name>
+│ .ytmp3 <youtube link>
+│ .ytmp4 <youtube link>
+╰──────────
+
+╭─❮ *AI* ❯
+│ .ai <question>
+│ .voice <text>
+╰──────────
+
+╭─❮ *SETTINGS* ❯
+│ .mode public
+│ .mode private
+│ .autoview on/off
+│ .autoreact on/off
+│ .autotyping on/off
+│ .setreact ❤️
+│ .settings
+╰──────────
+
+╭─❮ *FUN* ❯
+│ .joke
+│ .quote
+│ .fact
+│ .coin
+│ .dice
+╰──────────
+
+✈️ Owner: https://t.me/Jay5mdbot
+🤖 Channel: https://t.me/jay5bbot
+
+> *POWERED BY ${BOT}*`;
 }
 
-const premiumFile = path.join(__dirname, 'premium.json');
-const loadPremium = () => { try { return JSON.parse(fs.readFileSync(premiumFile)); } catch { return []; } };
-const savePremium = list => fs.writeFileSync(premiumFile, JSON.stringify(list, null, 2));
-const senderOf = msg => (msg.key.participant || msg.key.remoteJid || '').split('@')[0].split(':')[0];
-const isPremium = num => loadPremium().includes(num);
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const percent = () => Math.floor(Math.random() * 101);
+async function getDownloadUrl(videoUrl, type) {
+  const endpoints = type === 'audio'
+    ? [
+        'https://ytdl-neww.vercel.app/api/v2/ytmp3?quality=128&url=' + encodeURIComponent(videoUrl),
+        'https://ytdl-neww.vercel.app/api/v3/ytmp3?format=mp3&url=' + encodeURIComponent(videoUrl)
+      ]
+    : [
+        'https://ytdl-neww.vercel.app/api/v2/ytmp4?quality=360&url=' + encodeURIComponent(videoUrl),
+        'https://ytdl-neww.vercel.app/api/v3/ytmp4?quality=360&url=' + encodeURIComponent(videoUrl),
+        'https://ytdl-neww.vercel.app/api/v3/download?format=mp4&url=' + encodeURIComponent(videoUrl)
+      ];
 
-async function aiText(prompt) {
-  const r = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt));
-  return (await r.text()).slice(0, 3500);
-}
-
-async function handleCommand(sock, msg, text, ctx = {}) {
-  const jid = msg.key.remoteJid;
-  const sender = senderOf(msg);
-  const args = text.slice(1).trim().split(/\s+/);
-  const cmd = (args.shift() || '').toLowerCase();
-  const q = args.join(' ');
-  const reply = t => sock.sendMessage(jid, { text: t }, { quoted: msg });
-  const premium = isPremium(sender) || sender === ctx.botNumber || sender === ctx.owner;
-  const category = Object.keys(CATS).find(k => CATS[k].includes(cmd));
-
-  if (!category) return reply('❌ Unknown command. Type *.menu*');
-
-  if (cmd === 'menu') {
-    let menu = '╭━━〔 *JAY5-MD V4* 〕━━⬣\n';
-    menu += '┃ 👤 User: @' + sender + '\n';
-    menu += '┃ 👑 Premium: ' + (premium ? 'Yes' : 'No') + '\n';
-    menu += '┃ 🤖 Bots: Free 4 | Premium 8\n';
-    menu += '┃ 📦 Commands: 469\n╰━━━━━━━━━━━━⬣\n';
-    for (const [name, list] of Object.entries(CATS)) {
-      menu += '\n╭─〔 *' + name.toUpperCase() + '* 〕\n';
-      menu += list.map(c => '│ .' + c).join('\n');
-      menu += '\n╰────────────⬣\n';
-    }
-    menu += '\n✈️ Telegram: t.me/Jay5mdbot\n🤖 Free bot: t.me/jay5bbot';
-    const img = fs.readdirSync(__dirname).find(x => /\.(jpg|jpeg|png)$/i.test(x) || x === 'image');
-    if (img) {
-      return sock.sendMessage(jid, {
-        image: fs.readFileSync(path.join(__dirname, img)),
-        caption: menu,
-        mentions: [sender + '@s.whatsapp.net']
-      }, { quoted: msg });
-    }
-    return reply(menu);
-  }
-
-  if (['ping','speed'].includes(cmd)) {
-    const start = Date.now();
-    await reply('🏓 Pong!');
-    return reply('⚡ Speed: ' + (Date.now() - start) + 'ms');
-  }
-
-  if (['alive','bot','info'].includes(cmd)) {
-    return reply('✅ *JAY5-MD V4 Online*\n\nCommands: 469\nFree: 4 bots, 500MB\nPremium: 8 bots, 2GB\nTelegram: t.me/Jay5mdbot');
-  }
-
-  if (cmd === 'owner' || cmd === 'support') {
-    return reply('👑 *Owner*\nTelegram: t.me/Jay5mdbot\nFree bot channel: t.me/jay5bbot');
-  }
-
-  if (['uptime','runtime'].includes(cmd)) {
-    const mins = Math.floor((ctx.uptime || 0) / 60000);
-    return reply('⏰ Uptime: ' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm');
-  }
-
-  if (category === 'ai' && !['imagine','image','dalle','flux','sora'].includes(cmd)) {
-    if (!q) return reply('Usage: .' + cmd + ' your question');
-    await reply('🤖 Thinking...');
-    try { return reply(await aiText(q)); } catch { return reply('❌ AI busy, try again'); }
-  }
-
-  if (['imagine','image','dalle','flux','sora'].includes(cmd) || category === 'logo') {
-    const prompt = category === 'logo'
-      ? (q || 'JAY5') + ' text logo, ' + cmd + ' style, neon green, dark background, professional'
-      : q;
-    if (!prompt) return reply('Usage: .' + cmd + ' prompt');
-    await reply('🎨 Creating...');
-    return sock.sendMessage(jid, {
-      image: { url: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=1024&height=1024&nologo=true' },
-      caption: '✅ JAY5-MD ' + cmd
-    }, { quoted: msg });
-  }
-
-  if (category === 'download') {
-    if (!q) return reply('Usage: .' + cmd + ' link or name\n\nFree limit: 500MB\nPremium limit: 2GB');
-    return reply('⬇️ *Download Request*\n\nType: ' + cmd + '\nQuery: ' + q + '\nLimit: ' + (premium ? '2GB 👑' : '500MB 🆓'));
-  }
-
-  if (cmd === 'tagall' || cmd === 'hidetag') {
-    if (!jid.endsWith('@g.us')) return reply('Group only');
-    const meta = await sock.groupMetadata(jid);
-    const mentions = meta.participants.map(p => p.id);
-    return sock.sendMessage(jid, {
-      text: cmd === 'tagall'
-        ? (q || '📢 Attention everyone') + '\n\n' + mentions.map(m => '@' + m.split('@')[0]).join(' ')
-        : (q || '📢 Attention everyone'),
-      mentions
-    }, { quoted: msg });
-  }
-
-  if (['kick','add','promote','demote'].includes(cmd)) {
-    if (!jid.endsWith('@g.us')) return reply('Group only');
-    const num = q.replace(/\D/g, '');
-    if (!num) return reply('Usage: .' + cmd + ' 2567XXXXXXXX');
-    const action = { kick:'remove', add:'add', promote:'promote', demote:'demote' }[cmd];
-    await sock.groupParticipantsUpdate(jid, [num + '@s.whatsapp.net'], action);
-    return reply('✅ Done: ' + cmd + ' ' + num);
-  }
-
-  if (cmd === 'groupinfo') {
-    if (!jid.endsWith('@g.us')) return reply('Group only');
-    const meta = await sock.groupMetadata(jid);
-    return reply('👥 *' + meta.subject + '*\nMembers: ' + meta.participants.length);
-  }
-
-  if (['calc','calculator'].includes(cmd)) {
-    if (!/^[0-9+\-*/(). %]+$/.test(q)) return reply('Usage: .calc 5*5+10');
-    try { return reply('🧮 ' + q + ' = ' + Function('return (' + q + ')')()); }
-    catch { return reply('❌ Wrong calculation'); }
-  }
-
-  if (['qr','qrcode'].includes(cmd)) {
-    if (!q) return reply('Usage: .qr text or link');
-    return sock.sendMessage(jid, {
-      image: { url: 'https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=' + encodeURIComponent(q) },
-      caption: '✅ QR Code'
-    }, { quoted: msg });
-  }
-
-  if (cmd === 'weather' || cmd === 'weather2') {
-    if (!q) return reply('Usage: .weather Kampala');
+  let lastError = 'Download API failed';
+  for (const endpoint of endpoints) {
     try {
-      const r = await fetch('https://wttr.in/' + encodeURIComponent(q) + '?format=3');
-      return reply('🌦️ ' + await r.text());
-    } catch { return reply('❌ Weather failed'); }
+      const res = await fetch(endpoint);
+      const data = await res.json().catch(() => null);
+      const url =
+        data?.downloadUrl ||
+        data?.url ||
+        data?.data?.downloadUrl ||
+        data?.data?.url ||
+        data?.result?.downloadUrl ||
+        data?.result?.url;
+      if (url) return url;
+      lastError = data?.error || data?.message || lastError;
+    } catch (e) {
+      lastError = e.message;
+    }
   }
-
-  if (category === 'fun') {
-    if (cmd === 'joke') return reply(pick([
-      '😂 Why did the phone go to school? To improve its contacts.',
-      '😂 Why do programmers hate nature? Too many bugs.',
-      '😂 I told my computer I needed a break. Now it sends KitKat ads.'
-    ]));
-    if (cmd === 'ship') return reply('❤️ Ship: ' + percent() + '%\n' + (q || 'You two'));
-    if (cmd === 'aura') return reply('✨ Aura: ' + (percent() * 100) + ' points');
-    return reply('🎉 *' + cmd.toUpperCase() + '*\nResult: ' + percent() + '%\n' + (q || '@' + sender));
-  }
-
-  if (category === 'search') {
-    if (!q) return reply('Usage: .' + cmd + ' search words');
-    return reply('🔎 *Search:* ' + q + '\nhttps://www.google.com/search?q=' + encodeURIComponent(q));
-  }
-
-  if (['premium','buy','upgrade'].includes(cmd)) {
-    return reply('👑 *JAY5 Premium*\n\nFree: 4 bots, 500MB\nPremium: 8 bots, 2GB\n\nBuy: t.me/Jay5mdbot');
-  }
-
-  if (['mybots','slots','mybot'].includes(cmd)) {
-    return reply('🤖 Your bot limit: ' + (premium ? '8 👑 Premium' : '4 🆓 Free'));
-  }
-
-  if (['addprem','delprem'].includes(cmd)) {
-    if (sender !== ctx.owner && sender !== ctx.botNumber) return reply('Owner only');
-    const num = q.replace(/\D/g, '');
-    if (!num) return reply('Usage: .' + cmd + ' 2567XXXXXXXX');
-    let list = loadPremium();
-    if (cmd === 'addprem' && !list.includes(num)) list.push(num);
-    if (cmd === 'delprem') list = list.filter(x => x !== num);
-    savePremium(list);
-    return reply('✅ Premium updated: ' + num);
-  }
-
-  if (cmd === 'listprem') {
-    const list = loadPremium();
-    return reply('👑 Premium users: ' + list.length + '\n' + list.join('\n'));
-  }
-
-  if (['pair','link','connect','deploy'].includes(cmd)) {
-    return reply('🔗 Deploy on JAY5-MD website.\nPair code: *RYANJAY5*\nFree: 4 bots\nPremium: 8 bots\nTelegram: t.me/jay5bbot');
-  }
-
-  if (category === 'sticker') return reply('🖼️ Reply to an image with *.sticker*');
-
-  if (category === 'anime') {
-    return sock.sendMessage(jid, {
-      image: { url: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(cmd + ' anime character, high quality') },
-      caption: '🌸 ' + cmd
-    }, { quoted: msg });
-  }
-
-  if (category === 'game' || category === 'economy') {
-    return reply('🎮 *' + cmd.toUpperCase() + '*\nPoints: ' + percent() + '\nCoins: ' + (percent() * 10) + ' 🪙');
-  }
-
-  return reply('✅ *.' + cmd + '* active\nCategory: ' + category + '\n' + (q ? 'Input: ' + q : 'Type .menu'));
+  throw new Error(lastError);
 }
 
-module.exports = { handleCommand, CATS };
+async function downloadSong(ctx, query) {
+  const { sock, from, msg, reply } = ctx;
+  if (!query) return reply('🎵 Example: *.play Camelot*');
+
+  await reply('🔎 Searching: *' + query + '*');
+  const search = await yts(query);
+  const video = search.videos[0];
+  if (!video) return reply('❌ Song not found');
+
+  await reply(`🎵 *${video.title}*\n⏱️ ${video.timestamp}\n⬇️ Downloading audio...`);
+  const url = await getDownloadUrl(video.url, 'audio');
+
+  await sock.sendMessage(from, {
+    audio: { url },
+    mimetype: 'audio/mpeg',
+    fileName: video.title + '.mp3',
+    ptt: false
+  }, { quoted: msg });
+}
+
+async function downloadVideo(ctx, query) {
+  const { sock, from, msg, reply } = ctx;
+  if (!query) return reply('🎬 Example: *.video Camelot*');
+
+  await reply('🔎 Searching: *' + query + '*');
+  const search = await yts(query);
+  const video = search.videos[0];
+  if (!video) return reply('❌ Video not found');
+
+  await reply(`🎬 *${video.title}*\n⏱️ ${video.timestamp}\n⬇️ Downloading video...`);
+  const url = await getDownloadUrl(video.url, 'video');
+
+  await sock.sendMessage(from, {
+    video: { url },
+    mimetype: 'video/mp4',
+    fileName: video.title + '.mp4',
+    caption: '🎬 *' + video.title + '*\n\n> *POWERED BY ' + BOT + '*'
+  }, { quoted: msg });
+}
+
+async function handleCommand(ctx) {
+  const { sock, from, msg, command, text, reply, settings, saveSettings, isOwner } = ctx;
+  const start = Date.now();
+
+  try {
+    switch (command) {
+      case 'menu':
+      case 'mymenu':
+      case 'help':
+        return reply(menuText());
+
+      case 'ping':
+        return reply('⚡ Speed: ' + (Date.now() - start) + 'ms\n🤖 *' + BOT + '* is online');
+
+      case 'alive':
+        return reply('✅ *' + BOT + '* is alive and working 🔥');
+
+      case 'runtime': {
+        const s = Math.floor(process.uptime());
+        return reply('⏱️ Runtime: ' + Math.floor(s / 3600) + 'h ' + Math.floor((s % 3600) / 60) + 'm ' + (s % 60) + 's');
+      }
+
+      case 'owner':
+        return reply('👑 *Owner*\nTelegram: https://t.me/Jay5mdbot\nFree bot channel: https://t.me/jay5bbot');
+
+      case 'play':
+      case 'song':
+        return await downloadSong(ctx, text);
+
+      case 'ytmp3':
+        if (!text.includes('youtu')) return reply('🎵 Example: *.ytmp3 https://youtu.be/xxxx*');
+        return await downloadSong(ctx, text);
+
+      case 'video':
+        return await downloadVideo(ctx, text);
+
+      case 'ytmp4':
+        if (!text.includes('youtu')) return reply('🎬 Example: *.ytmp4 https://youtu.be/xxxx*');
+        return await downloadVideo(ctx, text);
+
+      case 'ai':
+      case 'gpt': {
+        if (!text) return reply('🤖 Example: *.ai hello*');
+        await reply('🤖 Thinking...');
+        const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(text));
+        const answer = await res.text();
+        return reply('🤖 *AI*\n\n' + (answer || 'No answer, try again'));
+      }
+
+      case 'voice':
+      case 'tts': {
+        if (!text) return reply('🔊 Example: *.voice hello I am JAY5*');
+        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text.slice(0, 200));
+        return await sock.sendMessage(from, {
+          audio: { url },
+          mimetype: 'audio/mpeg',
+          ptt: true
+        }, { quoted: msg });
+      }
+
+      case 'mode': {
+        if (!isOwner) return reply('❌ Owner only');
+        const mode = text.toLowerCase();
+        if (!['public', 'private'].includes(mode)) {
+          return reply('⚙️ Current mode: *' + settings.mode + '*\nUse *.mode public* or *.mode private*');
+        }
+        await saveSettings({ mode });
+        return reply('✅ Mode changed to *' + mode + '*');
+      }
+
+      case 'autoview':
+      case 'autoreact':
+      case 'autotyping': {
+        if (!isOwner) return reply('❌ Owner only');
+        const value = text.toLowerCase();
+        if (!['on', 'off'].includes(value)) {
+          return reply('⚙️ Use *.' + command + ' on* or *.' + command + ' off*\nCurrent: *' + (settings[command] ? 'on' : 'off') + '*');
+        }
+        await saveSettings({ [command]: value === 'on' });
+        return reply('✅ ' + command + ' *' + value + '*');
+      }
+
+      case 'setreact': {
+        if (!isOwner) return reply('❌ Owner only');
+        if (!text) return reply('❤️ Example: *.setreact 🔥*');
+        await saveSettings({ reactEmoji: text.trim(), autoreact: true });
+        return reply('✅ Status react emoji set to ' + text.trim());
+      }
+
+      case 'settings':
+        return reply(
+          '⚙️ *Bot Settings*\n\n' +
+          'Mode: *' + settings.mode + '*\n' +
+          'Auto view status: *' + (settings.autoview ? 'on' : 'off') + '*\n' +
+          'Auto react status: *' + (settings.autoreact ? 'on' : 'off') + '* ' + (settings.reactEmoji || '') + '\n' +
+          'Auto typing: *' + (settings.autotyping ? 'on' : 'off') + '*'
+        );
+
+      case 'joke': {
+        const jokes = [
+          'Why did the phone go to school? To improve its contacts 😂',
+          'I told my bot a joke, now it keeps replying .menu 😂',
+          'Why are programmers dark mode? Light attracts bugs 😂'
+        ];
+        return reply('😂 ' + jokes[Math.floor(Math.random() * jokes.length)]);
+      }
+
+      case 'quote':
+        return reply('💡 "Success is built one small step at a time."');
+
+      case 'fact':
+        return reply('🧠 Honey never spoils. Archaeologists found 3000 year old honey still edible.');
+
+      case 'coin':
+        return reply('🪙 Coin: *' + (Math.random() < 0.5 ? 'Heads' : 'Tails') + '*');
+
+      case 'dice':
+        return reply('🎲 Dice: *' + (Math.floor(Math.random() * 6) + 1) + '*');
+
+      default:
+        return reply('❌ Unknown command. Type *.menu*');
+    }
+  } catch (e) {
+    console.log('COMMAND ERROR:', command, e);
+    return reply('❌ Failed: ' + e.message + '\nTry again mn');
+  }
+}
+
+handleCommand.list = list;
+module.exports = handleCommand;
