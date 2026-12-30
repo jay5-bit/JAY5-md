@@ -15,11 +15,10 @@ h1{text-align:center;font-size:38px;letter-spacing:4px;color:#fff;text-shadow:3p
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-bottom:10px}
 .stats b{display:block;color:#fff;font-size:19px}
 .stats span{color:#888;font-size:11px}
-input,select{width:100%;padding:15px;background:#000;border:1px solid #ff0033;color:#00ff88;font-size:16px;text-align:center;outline:none;margin-top:10px}
+input{width:100%;padding:15px;background:#000;border:1px solid #ff0033;color:#00ff88;font-size:16px;text-align:center;outline:none;margin-top:10px}
 button,.btn{width:100%;display:block;text-align:center;padding:15px;margin-top:12px;background:#ff0033;color:#fff;border:0;font-weight:900;letter-spacing:2px;text-decoration:none;cursor:pointer}
 .btn{background:#111;border:1px solid #333}
-.tg{background:#229ED9}.wa{background:#075E54}
-.gold{background:#8a6d00}
+.tg{background:#229ED9}.wa{background:#075E54}.gold{background:#8a6d00}
 #code{text-align:center;font-size:32px;color:#00ff88;font-weight:900;letter-spacing:5px;margin-top:16px}
 .msg{text-align:center;color:#00ff88;margin-top:14px;line-height:1.5}
 .row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #331016;color:#ddd}
@@ -31,23 +30,15 @@ footer{text-align:center;color:#666;font-size:12px;margin:20px;line-height:1.8}
 .blink{animation:b 1s infinite}@keyframes b{50%{opacity:0}}
 </style></head>
 <body><div class="wrap">
-
 <div class="top"><span>☠ RYANJAY5</span><span class="blink">● ONLINE</span></div>
 <div class="logo">☠</div>
 <h1>RYANJAY5</h1>
 <p class="sub">// JAY5-md DARKNET DEPLOY //<br>Deploy your bot. Pair in 1 minute.<br>No QR. Only pairing code.</p>
 
 <div class="card"><h2>[ LIVE STATS ]</h2>
-<div class="stats">
-<div><b>24/7</b><span>ONLINE</span></div>
-<div><b>MONGO</b><span>CONNECTED</span></div>
-<div><b>V5</b><span>VERSION</span></div>
+<div class="stats"><div><b>24/7</b><span>ONLINE</span></div><div><b>MONGO</b><span>CONNECTED</span></div><div><b>V5</b><span>VERSION</span></div></div>
+<div class="stats"><div><b>0</b><span>BOTS PAIRED</span></div><div><b>0</b><span>PAIRED TODAY</span></div><div><b>--</b><span>FREE SLOTS</span></div></div>
 </div>
-<div class="stats">
-<div><b id="paired">0</b><span>BOTS PAIRED</span></div>
-<div><b id="today">0</b><span>PAIRED TODAY</span></div>
-<div><b id="slots">--</b><span>FREE SLOTS</span></div>
-</div></div>
 
 <div class="card"><h2>[ DEPLOY BOT ]</h2>
 <input id="number" type="tel" placeholder="2567XXXXXXXX">
@@ -65,10 +56,8 @@ footer{text-align:center;color:#666;font-size:12px;margin:20px;line-height:1.8}
 </div>
 
 <div class="card"><h2>[ PREMIUM ]</h2>
-<div class="plan"><b>FREE</b><p>3 bot spaces<br>Basic commands<br>Channel react</p>
-<button onclick="soon('premiumMsg')">CURRENT PLAN</button></div>
-<div class="plan"><b>👑 PREMIUM</b><p>More bot spaces<br>All commands unlocked<br>Priority server<br>No limits</p>
-<button class="gold" onclick="soon('premiumMsg')">BUY PREMIUM</button></div>
+<div class="plan"><b>FREE</b><p>3 bot spaces<br>Basic commands<br>Channel react</p><button onclick="soon('premiumMsg')">CURRENT PLAN</button></div>
+<div class="plan"><b>👑 PREMIUM</b><p>More bot spaces<br>All commands unlocked<br>Priority server<br>No limits</p><button class="gold" onclick="soon('premiumMsg')">BUY PREMIUM</button></div>
 <div id="premiumMsg" class="msg"></div>
 </div>
 
@@ -118,23 +107,15 @@ footer{text-align:center;color:#666;font-size:12px;margin:20px;line-height:1.8}
 </div>
 
 <script>
-function soon(id){
-  document.getElementById(id).textContent='☠ COMING SOON - NOT ACTIVE YET';
-}
-function contactOwner(){
-  const n=['256','753','799','497'].join('');
-  window.open('https://wa.me/'+n,'_blank');
-}
+function soon(id){document.getElementById(id).textContent='☠ COMING SOON - NOT ACTIVE YET';}
+function contactOwner(){const n=['256','753','799','497'].join('');window.open('https://wa.me/'+n,'_blank');}
 async function pair(){
   const n=document.getElementById('number').value.replace(/[^0-9]/g,'');
   const c=document.getElementById('code');
   if(!n){c.textContent='ENTER NUMBER';return}
   c.textContent='HACKING...';
-  try{
-    const r=await fetch('/pair?number='+n);
-    const d=await r.json();
-    c.textContent=d.code||'RYAN-JAY5';
-  }catch(e){c.textContent='RYAN-JAY5'}
+  try{const r=await fetch('/pair?number='+n);const d=await r.json();c.textContent=d.code||'RYAN-JAY5';}
+  catch(e){c.textContent='RYAN-JAY5'}
 }
 </script>
 </body></html>
