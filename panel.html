@@ -2,195 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</title>
-<link rel="manifest" href="/manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAY5-MD Panel</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#050505;color:#fff;font-size:17px;min-height:100dvh;background:radial-gradient(circle at top,#1e1b4b,#050505 65%)}
-.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:12px;background:rgba(5,5,5,.95);border-bottom:1px solid #222}
-.logo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #a855f7}
-.brand{flex:1;font-size:23px;font-weight:900;white-space:nowrap;overflow:hidden}
-.brand span{background:linear-gradient(90deg,#ff1744,#ffea00,#00ff88,#2979ff,#b14cff);-webkit-background-clip:text;color:transparent}
-.iconBtn,.signBtn{border:0;border-radius:11px;padding:11px 13px;color:#fff;font-weight:800;font-size:15px}
-.iconBtn{background:#1c1c1c}
-.signBtn{background:linear-gradient(90deg,#ff1744,#7c4dff,#2979ff)}
-.wrap{padding:26px 18px 170px;max-width:600px;margin:auto}
-.badge{display:block;width:max-content;margin:0 auto 14px;padding:9px 18px;border:1px solid #a855f755;border-radius:999px;background:#a855f712;color:#c084fc;font-weight:800;font-size:14px}
-h1{text-align:center;font-size:44px;line-height:1.12;font-weight:950}
-h1 span{background:linear-gradient(90deg,#ff1744,#ffea00,#00ff88,#2979ff);-webkit-background-clip:text;color:transparent}
-.sub{text-align:center;color:#cfcfcf;font-size:17px;line-height:1.55;margin:14px 4px 20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.stat{background:#111;border:1px solid #2a2a2a;border-radius:18px;padding:22px 4px;text-align:center}
-.stat .ico{font-size:30px}
-.stat b{display:block;font-size:34px;margin:5px 0 3px}
-.stat small{color:#aaa;font-weight:800;font-size:11px}
-.card{background:#101010;border:1px solid #2d2d2d;border-radius:22px;padding:22px 18px;margin-bottom:14px}
-.deployHead{display:flex;gap:14px;align-items:center}
-.deployHead img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #a855f7}
-.deployHead h2{font-size:25px;margin-bottom:5px}
-.deployHead p{color:#ccc;line-height:1.45;font-size:16px}
-.choose{text-align:center;color:#bbb;margin:22px 0 12px;font-size:16px}
-.toggle{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.toggle button{border:1px solid #333;background:#1b1b1b;color:#fff;border-radius:13px;padding:16px;font-size:17px;font-weight:900}
-.toggle button.active{background:linear-gradient(90deg,#ff1744,#7c4dff,#2979ff);border:0}
-label{display:block;margin:22px 0 10px;color:#ddd;font-weight:900;font-size:13px}
-input,select{width:100%;padding:17px;border-radius:13px;border:1px solid #333;background:#151515;color:#fff;font-size:17px;outline:none}
-.terms{text-align:center;color:#bbb;line-height:1.55;margin:16px 4px;font-size:15px}
-.terms a{color:#ff3355;text-decoration:none;font-weight:800}
-.generate{width:100%;border:0;border-radius:15px;padding:18px;color:#fff;font-size:19px;font-weight:950;background:linear-gradient(90deg,#ff1744,#7c4dff,#2979ff)}
-.result{margin-top:14px;padding:16px;border-radius:13px;background:#a855f712;border:1px solid #a855f755;text-align:center;line-height:1.6;display:none;font-size:16px}
-.code{font-size:34px;font-weight:950;letter-spacing:3px;color:#c084fc}
-.copyBtn{margin:10px 0;padding:12px 22px;border:0;border-radius:11px;background:linear-gradient(90deg,#7c4dff,#2979ff);color:#fff;font-size:16px;font-weight:900}
-.page{display:none}
-.page.active{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:#121212;border:1px solid #2c2c2c;border-radius:18px;padding:20px 14px;font-size:17px}
-.mini p{color:#bbb;line-height:1.5;margin-top:6px;font-size:15px}
-.btn{display:block;width:100%;text-align:center;text-decoration:none;margin-top:12px;padding:15px;border-radius:13px;background:linear-gradient(90deg,#7c4dff,#2979ff);color:#fff;font-weight:900;border:0;font-size:16px}
-.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.cmds span{background:#151515;border:1px solid #2d2d2d;padding:9px 12px;border-radius:999px;color:#c084fc;font-weight:700;font-size:15px}
-.cover{height:150px;border-radius:20px;background:linear-gradient(135deg,#7c4dff,#ff1744,#2979ff)}
-.avatar{width:94px;height:94px;border-radius:50%;object-fit:cover;border:4px solid #050505;margin:-47px 0 0 16px;position:relative;background:#222}
-.profileName{font-size:27px;font-weight:950;margin:9px 16px 3px}
-.username{color:#aaa;margin:0 16px 9px;font-size:15px}
-.level{display:inline-block;margin:0 16px 16px;padding:6px 13px;border-radius:999px;background:#ffea0022;color:#ffea00;font-weight:900;font-size:14px}
-.moreTitle{font-size:22px;font-weight:950;margin:20px 2px 12px}
-.moreItem{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#121212;border:1px solid #2a2a2a;color:#fff;border-radius:18px;padding:18px 15px;margin-bottom:11px;font-size:17px;font-weight:800}
-.moreItem small{display:block;color:#aaa;font-weight:400;margin-top:4px;font-size:14px}
-.moreItem .arrow{margin-left:auto;color:#777}
-.install{position:fixed;left:12px;right:12px;bottom:94px;z-index:65;display:flex;align-items:center;gap:11px;background:#171717;border:1px solid #333;border-radius:17px;padding:12px 14px}
-.install img{width:44px;height:44px;border-radius:11px;object-fit:cover}
-.install b{font-size:15px}
-.install small{display:block;color:#aaa;font-size:13px}
-.install button{margin-left:auto;border:0;border-radius:11px;padding:10px 15px;background:#fff;color:#111;font-weight:900;font-size:15px}
-.float{position:fixed;right:14px;z-index:60;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:23px}
-.support{bottom:270px;background:linear-gradient(135deg,#ff1744,#2979ff)}
-.channel{bottom:210px;background:linear-gradient(135deg,#7c4dff,#2979ff)}
-.plus{bottom:150px;background:linear-gradient(135deg,#ffea00,#ff9100);color:#111;font-weight:950}
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(8,8,8,.97);border-top:1px solid #262626;padding:10px 2px calc(14px + env(safe-area-inset-bottom))}
-.bottom button{background:none;border:0;color:#aaa;font-size:13px;font-weight:800}
-.bottom button i{display:block;font-style:normal;font-size:27px;margin-bottom:3px}
-.bottom button.active{color:#ffea00}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#020617,#082f49,#052e16,#020617);background-size:300% 300%;animation:bg 12s ease infinite;color:#fff;display:flex;justify-content:center;padding:20px;overflow-x:hidden}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.orb{position:fixed;border-radius:50%;filter:blur(55px);opacity:.5;pointer-events:none}
+.orb1{width:250px;height:250px;background:#00ff9d;top:-80px;left:-80px}
+.orb2{width:290px;height:290px;background:#008cff;bottom:-100px;right:-80px}
+.card{position:relative;width:100%;max-width:520px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:26px;backdrop-filter:blur(14px);box-shadow:0 20px 55px rgba(0,0,0,.4);height:max-content}
+.badge{display:block;text-align:center;background:#00c853;width:max-content;margin:auto;padding:7px 15px;border-radius:20px;font-weight:bold;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.avatar{width:96px;height:96px;margin:18px auto 5px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:45px;background:linear-gradient(135deg,#00ff9d,#008cff);box-shadow:0 0 42px rgba(0,255,157,.55);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-11px)}}
+h1{text-align:center;margin:8px 0;font-size:44px;letter-spacing:3px;text-shadow:0 0 24px rgba(0,255,157,.7)}
+h1 span{color:#00ff9d}
+.sub{text-align:center;color:#bfefff;margin-bottom:20px;line-height:1.7}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0 12px}
+.box{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.12);border-radius:17px;padding:15px 5px;text-align:center}
+.num{font-size:30px;font-weight:900;color:#00ff9d}
+.label{font-size:11px;color:#cfefff;margin-top:4px}
+.progress{height:12px;background:#111827;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#00ff9d,#00b0ff);transition:.6s}
+#slotText{text-align:center;color:#c7f0ff}
+label{font-weight:bold}
+input{width:100%;padding:16px;border-radius:14px;border:2px solid transparent;font-size:17px;margin:10px 0;outline:none}
+input:focus{border-color:#00ff9d}
+button{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(90deg,#00c853,#00b0ff);color:white;font-size:18px;font-weight:900;cursor:pointer}
+button:active{transform:scale(.98)}
+button:disabled{background:#666}
+#result{text-align:center;margin-top:18px;font-size:17px;word-break:break-word}
+.code{font-size:36px;letter-spacing:6px;font-weight:900;color:#00ff9d;background:#000;padding:16px;border-radius:15px;margin:12px 0;border:1px dashed #00ff9d}
+.copy{background:#111827;margin-top:9px}
+.features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:20px}
+.feature{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:13px 5px;text-align:center;font-size:13px}
+.feature div{font-size:25px;margin-bottom:5px}
+.steps{margin-top:20px;background:rgba(0,0,0,.28);border-radius:17px;padding:16px;line-height:1.9;color:#e0f7ff;font-size:14px}
+.cmds{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+.cmd{background:rgba(0,255,157,.13);border:1px solid rgba(0,255,157,.35);padding:7px 11px;border-radius:25px;font-size:13px}
+.footer{text-align:center;color:#bfefff;margin-top:22px;font-size:14px;line-height:1.8}
 </style>
 </head>
 <body>
-<header class="top">
-<img class="logo" src="/icon.jpg">
-<div class="brand"><span>&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</span></div>
-<button class="iconBtn" onclick="installApp()">⬇</button>
-<button class="signBtn" onclick="signIn()">➜ Sign In</button>
-</header>
-<main class="wrap">
-<section id="home" class="page active">
-<div class="badge">⚡ &#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796; Free</div>
-<h1>Deploy <span>&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</span> Free</h1>
-<p class="sub">The free WhatsApp bot you deploy and manage from one dashboard. Real commands, Premium, AI voice and more, zero setup required.</p>
-<div class="stats">
-<div class="stat"><div class="ico">🤖</div><b id="paired">0</b><small>BOTS PAIRED</small></div>
-<div class="stat"><div class="ico">🗄️</div><b>1</b><small>SERVER</small></div>
-<div class="stat"><div class="ico">🔌</div><b id="slots">500</b><small>AVAILABLE SLOTS</small></div>
-</div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
 <div class="card">
-<div class="deployHead"><img src="/icon.jpg"><div><h2>Deploy your bot</h2><p>Enter your WhatsApp number to get your pairing code. Your bot is live in about a minute.</p></div></div>
-<p class="choose">Choose how to link your bot</p>
-<div class="toggle"><button id="pairBtn" class="active" onclick="setMode('pair')">🔑 Pair code</button><button id="qrBtn" onclick="setMode('qr')">▦ QR code</button></div>
-<label>PHONE NUMBER (WITH COUNTRY CODE)</label>
-<input id="number" inputmode="numeric" placeholder="e.g. 2567XXXXXXXX">
-<p class="terms">By continuing you accept our <a href="#">Privacy Policy</a> and <a href="#">Terms &amp; Conditions</a>.</p>
-<button class="generate" onclick="deployBot()">⚡ Generate Pairing Code</button>
-<div id="result" class="result"></div>
+  <span class="badge">● SERVER 1 ONLINE</span>
+  <div class="avatar">🤖</div>
+  <h1>JAY5<span>-MD</span></h1>
+  <div class="sub">
+    WhatsApp Bot Pairing Panel<br>
+    101 Commands • Downloads • AI • Group Tools<br>
+    Prefix: <b>.</b> | Powered by Ryan
+  </div>
+
+  <div class="stats">
+    <div class="box"><div class="num" id="paired">-</div><div class="label">Bots Paired</div></div>
+    <div class="box"><div class="num" id="available">-</div><div class="label">Available Slots</div></div>
+    <div class="box"><div class="num" id="max">5</div><div class="label">Max Slots</div></div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="slotText">Checking slots...</p>
+
+  <label>📱 WhatsApp Number with country code</label>
+  <input id="number" type="tel" placeholder="2567XXXXXXXX">
+  <button id="pairBtn" onclick="pair()">🔗 GET PAIRING CODE</button>
+  <div id="result"></div>
+
+  <div class="features">
+    <div class="feature"><div>⬇️</div>Downloads</div>
+    <div class="feature"><div>🤖</div>AI Tools</div>
+    <div class="feature"><div>👥</div>Group Tools</div>
+    <div class="feature"><div>👀</div>Status React</div>
+    <div class="feature"><div>🎨</div>Stickers</div>
+    <div class="feature"><div>🔐</div>Private Mode</div>
+  </div>
+
+  <div class="steps">
+    <b>📲 HOW TO PAIR</b><br>
+    1. Enter number with country code<br>
+    2. Click GET PAIRING CODE<br>
+    3. WhatsApp → Linked Devices<br>
+    4. Link with phone number<br>
+    5. Enter code, then send <b>.menu</b>
+  </div>
+
+  <div class="cmds" id="cmds"></div>
+
+  <div class="footer">
+    JAY5-MD permanent name<br>
+    Powered by Ryan • Server 1 • Max 5 Bots<br>
+    Do not share your pairing code
+  </div>
 </div>
-<div class="grid">
-<div class="mini"><b>🆓 Free</b><p>4 bots per person<br>500MB downloads</p></div>
-<div class="mini"><b>👑 Premium</b><p>8 bots per person<br>2GB downloads</p></div>
-</div>
-</section>
-<section id="bots" class="page">
-<h1>My <span>Bots</span></h1><p class="sub" id="myBotsText">No bot deployed yet.</p>
-<div class="card"><h2>Bot limit</h2><p class="sub" id="limitText">Free: 4 bots</p>
-<button class="btn" onclick="showPage('home')">Deploy another bot</button>
-<button class="btn" onclick="deleteBot()">Delete my bot session</button></div>
-</section>
-<section id="settings" class="page">
-<h1>Bot <span>Settings</span></h1>
-<div class="card">
-<label>BOT NAME</label><input id="botName" value="&#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;">
-<label>MODE</label><select id="botMode"><option>Public</option><option>Private</option></select>
-<label>PREFIX</label><input id="prefix" value=".">
-<button class="btn" onclick="saveSettings()">Save settings</button>
-<div id="setResult" class="result"></div></div>
-</section>
-<section id="community" class="page">
-<h1><span>Community</span></h1>
-<div class="card"><h2>Join JAY5 family</h2>
-<a class="btn" href="https://t.me/Jay5mdbot" target="_blank">✈️ Telegram Owner</a>
-<a class="btn" href="https://t.me/jay5bbot" target="_blank">🤖 Free Bot Channel</a></div>
-</section>
-<section id="more" class="page">
-<div class="cover"></div>
-<img class="avatar" src="/icon.jpg">
-<div class="profileName" id="profileName">JAY5 User</div>
-<div class="username" id="profileUser">@jay5user</div>
-<span class="level">⭐ Level 1 • <span id="coins">0</span> coins</span>
-<div class="moreTitle">More on &#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</div>
-<button class="moreItem" onclick="alert('❤️ Channel React coming soon')">❤️<span>Channel React<small>React to WhatsApp channel posts</small></span><span class="arrow">›</span></button>
-<button class="moreItem" onclick="alert('📊 Poll Voting coming soon')">📊<span>Poll Voting<small>Vote on WhatsApp polls</small></span><span class="arrow">›</span></button>
-<button class="moreItem" onclick="dailySpin()">🎁<span>Daily Spin &amp; Tasks<small>Spin daily, earn coins</small></span><span class="arrow">›</span></button>
-<button class="moreItem" onclick="showPage('community')">💎<span>Premium<small>8 bots, 2GB downloads</small></span><span class="arrow">›</span></button>
-<button class="moreItem" onclick="alert('❓ FAQ\n\nPair code: RYANJAY5\nMenu: .menu\nOwner: https://t.me/Jay5mdbot')">❓<span>FAQ<small>Common questions</small></span><span class="arrow">›</span></button>
-<div class="moreTitle">All Commands</div>
-<input id="searchCmd" placeholder="Search command..." oninput="filterCmds()">
-<div id="cmdList" class="cmds"></div>
-</section>
-</main>
-<a class="float support" href="https://t.me/Jay5mdbot" target="_blank">🎧</a>
-<a class="float channel" href="https://t.me/jay5bbot" target="_blank">📣</a>
-<a class="float plus" href="#" onclick="showPage('home');return false">+</a>
-<div class="install"><img src="/icon.jpg"><div><b>Install &#120129;&#120120;&#120144;&#120797;-&#120132;&#120123; &#120141;&#120796;</b><small>Add to home screen</small></div><button onclick="installApp()">Install</button></div>
-<nav class="bottom">
-<button class="active" onclick="showPage('home',this)"><i>🏠</i>Home</button>
-<button onclick="showPage('bots',this)"><i>🚀</i>Deploy Bots</button>
-<button onclick="showPage('settings',this)"><i>🎛️</i>Bot Settings</button>
-<button onclick="showPage('community',this)"><i>💬</i>Community</button>
-<button onclick="showPage('more',this)"><i>•••</i>More</button>
-</nav>
+
 <script>
-let mode='pair',allCmds=[];
-const $=id=>document.getElementById(id);
-function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});refreshBots();}
-function setMode(m){mode=m;$('pairBtn').classList.toggle('active',m==='pair');$('qrBtn').classList.toggle('active',m==='qr');if(m==='qr')showResult('▦ QR coming soon. Use Pair code.');}
-function showResult(h){$('result').style.display='block';$('result').innerHTML=h;}
-async function copyCode(){const code=$('pairCode').textContent.trim();try{await navigator.clipboard.writeText(code);alert('✅ Code copied: '+code);}catch(e){prompt('Copy your code:',code);}}
-async function deployBot(){
-const num=$('number').value.replace(/\D/g,'');
-if(num.length<10)return showResult('❌ Enter number with country code');
-if(mode==='qr')return showResult('▦ QR coming soon. Use Pair code.');
-showResult('⏳ Generating pairing code...');
-try{
-const d=await(await fetch('/pair?number='+num)).json();
-if(d.error)return showResult('❌ '+d.error);
-localStorage.setItem('jay5_number',num);
-let bots=JSON.parse(localStorage.getItem('jay5_bots')||'[]');
-if(!bots.includes(num))bots.push(num);
-localStorage.setItem('jay5_bots',JSON.stringify(bots));
-showResult('✅ Enter this code in WhatsApp<br><span class="code" id="pairCode">'+d.code+'</span><br><button class="copyBtn" onclick="copyCode()">📋 Copy Code</button><br>WhatsApp → Linked devices → Link with phone number');
-loadStatus();
-}catch(e){showResult('❌ Server error, try again');}
+let lastCode = '';
+const commands = ['.menu','.ping','.song','.tt','.ig','.ai','.img','.sticker','.vv','.tagall','.autoview','.autoreact','.owner'];
+document.getElementById('cmds').innerHTML = commands.map(c => '<span class="cmd">'+c+'</span>').join('');
+
+async function loadStats(){
+  try{
+    const d = await (await fetch('/api/stats')).json();
+    document.getElementById('paired').textContent = d.paired;
+    document.getElementById('available').textContent = d.available;
+    document.getElementById('max').textContent = d.max;
+    document.getElementById('bar').style.width = (d.paired / d.max * 100) + '%';
+    document.getElementById('slotText').textContent = d.full
+      ? '🚫 Server Full. Available slots 0/5'
+      : '✅ Available slots ' + d.available + '/' + d.max;
+    const btn = document.getElementById('pairBtn');
+    btn.disabled = d.full;
+    btn.textContent = d.full ? '🚫 SERVER FULL 0/5' : '🔗 GET PAIRING CODE';
+  }catch(e){
+    document.getElementById('slotText').textContent = '⚠️ Checking server...';
+  }
 }
-async function loadStatus(){try{const d=await(await fetch('/status')).json();$('paired').textContent=d.users||0;$('slots').textContent=Math.max(0,500-(d.users||0));}catch(e){}}
-function refreshBots(){const bots=JSON.parse(localStorage.getItem('jay5_bots')||'[]');$('myBotsText').textContent=bots.length?('Deployed: '+bots.join(', ')):'No bot deployed yet.';$('limitText').textContent='Used '+bots.length+' / 4 free bots. Premium: 8 bots.';}
-async function deleteBot(){const num=localStorage.getItem('jay5_number');if(!num)return alert('No bot saved');await fetch('/delete?number='+num);localStorage.removeItem('jay5_bots');localStorage.removeItem('jay5_number');alert('Bot deleted');refreshBots();loadStatus();}
-function saveSettings(){localStorage.setItem('jay5_settings',JSON.stringify({name:$('botName').value,mode:$('botMode').value,prefix:$('prefix').value}));$('setResult').style.display='block';$('setResult').textContent='✅ Settings saved. In WhatsApp use .mode public/private';}
-function signIn(){const n=prompt('Enter your name');if(n){localStorage.setItem('jay5_user',n);loadProfile();alert('Welcome '+n+' 🔥');}}
-function loadProfile(){const n=localStorage.getItem('jay5_user')||'JAY5 User';$('profileName').textContent=n;$('profileUser').textContent='@'+n.toLowerCase().replace(/[^a-z0-9]/g,'');$('coins').textContent=localStorage.getItem('jay5_coins')||0;}
-function dailySpin(){const today=new Date().toDateString();if(localStorage.getItem('jay5_spin')===today)return alert('🎁 Already spun today, come tomorrow');const win=[10,20,50,100,200][Math.floor(Math.random()*5)];const total=Number(localStorage.getItem('jay5_coins')||0)+win;localStorage.setItem('jay5_coins',total);localStorage.setItem('jay5_spin',today);loadProfile();alert('🎉 You won '+win+' coins! Total: '+total);}
-let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-function installApp(){if(installPrompt)installPrompt.prompt();else alert('Browser menu → Add to Home screen');}
-async function loadCmds(){try{const d=await(await fetch('/commands')).json();allCmds=Object.values(d).flat();}catch(e){allCmds=['menu','ping','play','video','ai','voice'];}filterCmds();}
-function filterCmds(){const q=($('searchCmd').value||'').toLowerCase();$('cmdList').innerHTML=allCmds.filter(c=>c.includes(q)).map(c=>'<span>.'+c+'</span>').join('');}
-loadStatus();loadCmds();refreshBots();loadProfile();setInterval(loadStatus,15000);
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');
+
+async function pair(){
+  const number = document.getElementById('number').value.replace(/\D/g,'');
+  const result = document.getElementById('result');
+  if(number.length < 10){
+    result.innerHTML = '❌ Enter number with country code, example 2567...';
+    return;
+  }
+  result.innerHTML = '⏳ Generating code, wait...';
+  document.getElementById('pairBtn').disabled = true;
+  try{
+    const d = await (await fetch('/pair?number=' + number)).json();
+    if(d.error){
+      result.innerHTML = '❌ ' + d.error;
+    }else{
+      lastCode = d.code;
+      result.innerHTML =
+        '✅ Your pairing code:' +
+        '<div class="code">' + d.code + '</div>' +
+        'Enter it in WhatsApp Linked Devices' +
+        '<button class="copy" onclick="copyCode()">📋 COPY CODE</button>';
+    }
+  }catch(e){
+    result.innerHTML = '❌ Server error, try again';
+  }
+  loadStats();
+}
+
+function copyCode(){
+  navigator.clipboard.writeText(lastCode);
+  document.getElementById('result').innerHTML += '<br>✅ Code copied';
+}
+
+loadStats();
+setInterval(loadStats, 5000);
 </script>
 </body>
 </html>
