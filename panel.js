@@ -79,3 +79,4 @@ app.get('/pair', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log('JAY5-MD PANEL LIVE', PORT));
+require('./panel');
