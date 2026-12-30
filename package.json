@@ -1,20 +1,13 @@
 {
-  "name": "jay5-md-v4",
-  "version": "4.0.0",
-  "description": "𝕁𝔸𝕐𝟝-𝕄𝔻 𝕍𝟜 Free WhatsApp Bot",
+  "name": "jay5-md",
+  "version": "2.0.0",
   "main": "index.js",
-  "scripts": {
-    "start": "node index.js"
-  },
-  "engines": {
-    "node": ">=18"
-  },
+  "type": "commonjs",
+  "scripts": { "start": "node index.js" },
   "dependencies": {
     "@whiskeysockets/baileys": "^6.7.18",
     "express": "^4.19.2",
-    "mongodb": "^6.8.0",
-    "pino": "^9.3.2",
-    "wa-sticker-formatter": "^4.4.4",
-    "yt-search": "^2.12.1"
+    "pino": "^9.0.0",
+    "axios": "^1.7.0"
   }
 }
