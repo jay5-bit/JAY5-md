@@ -1,121 +1,90 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RYANJAY5 // DARKNET</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAY5-md</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
-body{background:#000;color:#ff0033;min-height:100vh;padding:18px;background-image:radial-gradient(#ff003322 1px,transparent 1px);background-size:22px 22px}
-.wrap{max-width:460px;margin:auto}
-.top{display:flex;justify-content:space-between;border:1px solid #ff0033;padding:10px 14px;font-size:12px;letter-spacing:2px}
-.logo{text-align:center;margin:28px 0 8px;font-size:64px;text-shadow:0 0 25px #ff0033}
-h1{text-align:center;font-size:38px;letter-spacing:4px;color:#fff;text-shadow:3px 3px #ff0033}
-.sub{text-align:center;color:#999;margin:10px 0 20px;line-height:1.6}
-.card{border:1px solid #ff0033;background:#0a0003ee;padding:20px;margin-bottom:16px;box-shadow:0 0 25px #ff003344}
-.card h2{color:#fff;font-size:18px;margin-bottom:14px;letter-spacing:2px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-bottom:10px}
-.stats b{display:block;color:#fff;font-size:19px}
-.stats span{color:#888;font-size:11px}
-input{width:100%;padding:15px;background:#000;border:1px solid #ff0033;color:#00ff88;font-size:16px;text-align:center;outline:none;margin-top:10px}
-button,.btn{width:100%;display:block;text-align:center;padding:15px;margin-top:12px;background:#ff0033;color:#fff;border:0;font-weight:900;letter-spacing:2px;text-decoration:none;cursor:pointer}
-.btn{background:#111;border:1px solid #333}
-.tg{background:#229ED9}.wa{background:#075E54}.gold{background:#8a6d00}
-#code{text-align:center;font-size:32px;color:#00ff88;font-weight:900;letter-spacing:5px;margin-top:16px}
-.msg{text-align:center;color:#00ff88;margin-top:14px;line-height:1.5}
-.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #331016;color:#ddd}
-.plan{border:1px solid #ff003366;padding:16px;margin-top:12px;text-align:center}
-.plan b{color:#fff;font-size:22px}
-.plan p{color:#999;margin:8px;line-height:1.6}
-ul{color:#ccc;line-height:2;padding-left:20px}
-footer{text-align:center;color:#666;font-size:12px;margin:20px;line-height:1.8}
-.blink{animation:b 1s infinite}@keyframes b{50%{opacity:0}}
-</style></head>
-<body><div class="wrap">
-<div class="top"><span>☠ RYANJAY5</span><span class="blink">● ONLINE</span></div>
-<div class="logo">☠</div>
-<h1>RYANJAY5</h1>
-<p class="sub">// JAY5-md DARKNET DEPLOY //<br>Deploy your bot. Pair in 1 minute.<br>No QR. Only pairing code.</p>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0b0b12;color:#fff}
+header{padding:18px;text-align:center;background:#151525;position:sticky;top:0}
+.logo{font-size:28px;font-weight:bold}.logo span{color:#00e676}
+nav{display:flex;gap:8px;overflow:auto;padding:12px}
+nav button,.btn{background:#00e676;color:#000;border:0;padding:11px 16px;border-radius:20px;font-weight:bold;white-space:nowrap}
+section{display:none;padding:18px}.active{display:block}
+.card{background:#19192b;padding:18px;border-radius:16px;margin:12px 0}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thumb{height:100px;background:#262640;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:35px}
+a{text-decoration:none}.full{display:block;text-align:center;margin:10px 0}
+.lock{opacity:.6}
+</style>
+</head>
+<body>
+<header><div class="logo">JAY5<span>-md</span></div><p>Official Bot Website</p></header>
 
-<div class="card"><h2>[ LIVE STATS ]</h2>
-<div class="stats"><div><b>24/7</b><span>ONLINE</span></div><div><b>MONGO</b><span>CONNECTED</span></div><div><b>V5</b><span>VERSION</span></div></div>
-<div class="stats"><div><b>0</b><span>BOTS PAIRED</span></div><div><b>0</b><span>PAIRED TODAY</span></div><div><b>--</b><span>FREE SLOTS</span></div></div>
-</div>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('login')">Login</button>
+<button onclick="show('videos')">Videos</button>
+<button onclick="show('search')">Search</button>
+<button onclick="show('premium')">Premium</button>
+<button onclick="show('contact')">Contact Us</button>
+<button onclick="show('community')">Community</button>
+</nav>
 
-<div class="card"><h2>[ DEPLOY BOT ]</h2>
-<input id="number" type="tel" placeholder="2567XXXXXXXX">
-<button onclick="pair()">⚡ GET PAIRING CODE</button>
-<div id="code"></div>
-<p class="sub">WhatsApp &gt; Linked Devices &gt;<br>Link with phone number</p>
-</div>
+<section id="home" class="active">
+<div class="card"><h2>Welcome to JAY5-md 🤖</h2><p>Fast WhatsApp bot. Pair, explore videos, join community.</p>
+<button class="btn" onclick="show('login')">Get Started</button></div>
+<div class="card"><h3>Bot Status</h3><p>🟢 Online</p></div>
+</section>
 
-<div class="card"><h2>[ MANAGE BOT ]</h2>
-<p class="sub">Sign in with your bot number +<br>8-character password bot sent you</p>
-<input id="manageNumber" type="tel" placeholder="2567XXXXXXXX">
-<input id="managePass" type="password" placeholder="PASSWORD">
-<button onclick="soon('manageMsg')">🔐 LOGIN TO PANEL</button>
-<div id="manageMsg" class="msg"></div>
-</div>
+<section id="login">
+<div class="card"><h2>Login / Sign Up</h2>
+<input id="name" placeholder="Username">
+<input id="number" placeholder="WhatsApp number eg 2567...">
+<input type="password" placeholder="Password">
+<button class="btn full" onclick="login()">Continue</button>
+<p id="msg"></p></div>
+</section>
 
-<div class="card"><h2>[ PREMIUM ]</h2>
-<div class="plan"><b>FREE</b><p>3 bot spaces<br>Basic commands<br>Channel react</p><button onclick="soon('premiumMsg')">CURRENT PLAN</button></div>
-<div class="plan"><b>👑 PREMIUM</b><p>More bot spaces<br>All commands unlocked<br>Priority server<br>No limits</p><button class="gold" onclick="soon('premiumMsg')">BUY PREMIUM</button></div>
-<div id="premiumMsg" class="msg"></div>
-</div>
+<section id="videos">
+<h2>Videos</h2>
+<select id="cat" onchange="filter()"><option>All</option><option>Funny</option><option>Music</option><option>Sports</option><option>Movies</option></select>
+<div class="grid" id="list"></div>
+</section>
 
-<div class="card"><h2>[ REDEEM CODE ]</h2>
-<input id="redeemCode" placeholder="ENTER REDEEM CODE">
-<button onclick="soon('redeemMsg')">🎁 REDEEM</button>
-<div id="redeemMsg" class="msg"></div>
-</div>
+<section id="search">
+<h2>Search</h2><input placeholder="Search videos..." oninput="search(this.value)">
+<div class="grid" id="results"></div>
+</section>
 
-<div class="card"><h2>[ BOT SETTINGS ]</h2>
-<div class="row"><span>Prefix</span><b style="color:#fff">.</b></div>
-<div class="row"><span>Bot Mode</span><b style="color:#fff">PUBLIC</b></div>
-<div class="row"><span>Auto React</span><b style="color:#00ff88">ON</b></div>
-<div class="row"><span>Auto Status View</span><b style="color:#00ff88">ON</b></div>
-<div class="row"><span>Anti Delete</span><b style="color:#888">OFF</b></div>
-<div class="row"><span>Welcome Message</span><b style="color:#888">OFF</b></div>
-<button onclick="soon('settingsMsg')">💾 SAVE SETTINGS</button>
-<div id="settingsMsg" class="msg"></div>
-</div>
+<section id="premium">
+<div class="card lock"><h2>👑 Premium</h2><h3>COMING SOON</h3><p>Premium payment is not yet available.</p>
+<button class="btn" disabled>Coming Soon</button></div>
+</section>
 
-<div class="card"><h2>[ FEATURES ]</h2>
-<ul>
-<li>⚡ Fast pairing code deploy</li>
-<li>📢 WhatsApp channel react</li>
-<li>🗳️ Poll voting</li>
-<li>🎵 Music / video download</li>
-<li>🖼️ Sticker maker</li>
-<li>🤖 AI chat</li>
-<li>👥 Group management</li>
-<li>🛡️ Anti link / anti spam</li>
-</ul>
-</div>
+<section id="contact">
+<div class="card"><h2>Contact Us</h2>
+<a class="btn full" href="https://wa.me/256753799497">WhatsApp Us</a>
+<a class="btn full" href="https://t.me/Jay5mdbot">Telegram Us</a></div>
+</section>
 
-<div class="card"><h2>[ CONTACT OWNER ]</h2>
-<a class="btn tg" href="https://t.me/jay5bbot" target="_blank">✈️ OWNER ON TELEGRAM</a>
-<a class="btn wa" href="#" onclick="contactOwner();return false;">💬 OWNER ON WHATSAPP</a>
-</div>
-
-<div class="card"><h2>[ JOIN CHANNELS ]</h2>
-<a class="btn tg" href="https://t.me/Jay5mdbot" target="_blank">📢 TELEGRAM CHANNEL</a>
-<button class="wa" onclick="soon('channelMsg')">📢 WHATSAPP CHANNEL</button>
-<button onclick="soon('channelMsg')">👥 WHATSAPP GROUP</button>
-<div id="channelMsg" class="msg"></div>
-</div>
-
-<footer>© 2026 RYANJAY5 // JAY5-md<br>ENTER AT YOUR OWN RISK ☠</footer>
-</div>
+<section id="community">
+<div class="card"><h2>Community</h2><p>Join our Telegram channel for updates.</p>
+<a class="btn full" href="https://t.me/jay5bbot">Join Telegram Channel</a></div>
+</section>
 
 <script>
-function soon(id){document.getElementById(id).textContent='☠ COMING SOON - NOT ACTIVE YET';}
-function contactOwner(){const n=['256','753','799','497'].join('');window.open('https://wa.me/'+n,'_blank');}
-async function pair(){
-  const n=document.getElementById('number').value.replace(/[^0-9]/g,'');
-  const c=document.getElementById('code');
-  if(!n){c.textContent='ENTER NUMBER';return}
-  c.textContent='HACKING...';
-  try{const r=await fetch('/pair?number='+n);const d=await r.json();c.textContent=d.code||'RYAN-JAY5';}
-  catch(e){c.textContent='RYAN-JAY5'}
-}
+let videos=[
+{t:"Funny Video 1",c:"Funny"},{t:"Music Video 1",c:"Music"},
+{t:"Sports Video 1",c:"Sports"},{t:"Movie Trailer 1",c:"Movies"}];
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function card(v){return `<div class="card"><div class="thumb">▶️</div><h4>${v.t}</h4><p>${v.c}</p></div>`}
+function render(a,id){document.getElementById(id).innerHTML=a.map(card).join('')||'<p>No videos found</p>'}
+function filter(){let c=document.getElementById('cat').value;render(c=='All'?videos:videos.filter(v=>v.c==c),'list')}
+function search(q){render(videos.filter(v=>v.t.toLowerCase().includes(q.toLowerCase())),'results')}
+function login(){let n=document.getElementById('name').value;localStorage.setItem('user',n);document.getElementById('msg').innerText='Welcome '+n+' ✅'}
+render(videos,'list');render(videos,'results');
 </script>
-</body></html>
+</body>
+</html>
