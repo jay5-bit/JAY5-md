@@ -2,43 +2,44 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#00e676"><title>JAY5-md | Official Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;color:#fff;background:#06060c;padding-bottom:155px;overflow-x:hidden}
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}body{margin:0;color:#fff;background:#06060c;padding-bottom:155px}
 body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 0,#00e67655,transparent 35%),radial-gradient(circle at 90% 20%,#7c4dff55,transparent 35%);z-index:-1}
+h1,h2,.logo{font-family:'Space Grotesk',sans-serif}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px;position:sticky;top:0;background:#06060ccc;backdrop-filter:blur(16px);z-index:5}
-.logo{font-size:26px;font-weight:950}.logo span{color:#00e676}.online{color:#00e676;border:1px solid #00e676;padding:7px 13px;border-radius:20px;background:#00e67618;font-weight:700}
+.logo{font-size:27px;font-weight:700}.logo span{color:#00e676}
+#status{color:#00e676;border:1px solid #00e676;padding:7px 14px;border-radius:20px;background:#00e67618;font-weight:700;transition:.3s}
+#status.off{color:#ff5252;border-color:#ff5252;background:#ff525218}
 section{display:none;padding:10px 16px;animation:up .35s}.active{display:block}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 .hero{text-align:center;padding:26px 10px}.avatar{width:105px;height:105px;margin:auto;border-radius:32px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#00e676,#00b0ff);box-shadow:0 0 45px #00e67677;animation:float 2.5s infinite}@keyframes float{50%{transform:translateY(-8px)}}
-h1{font-size:42px;margin:16px 0 4px}h1 span{color:#00e676}.sub{opacity:.78;line-height:1.5}
-.card{background:#ffffff10;border:1px solid #ffffff1f;backdrop-filter:blur(16px);padding:20px;border-radius:26px;margin:14px 0;box-shadow:0 18px 40px #0007}
-.btn{display:block;width:100%;text-align:center;background:linear-gradient(90deg,#00e676,#00bfa5);color:#000;border:0;padding:16px;border-radius:17px;font-weight:950;font-size:16px;margin:10px 0;text-decoration:none}
+h1{font-size:44px;margin:16px 0 4px}h1 span{color:#00e676}.sub{opacity:.78;line-height:1.6}
+.card{background:#ffffff10;border:1px solid #ffffff1f;backdrop-filter:blur(16px);padding:20px;border-radius:26px;margin:14px 0}
+.btn{display:block;width:100%;text-align:center;background:linear-gradient(90deg,#00e676,#00bfa5);color:#000;border:0;padding:16px;border-radius:17px;font-weight:800;font-size:16px;margin:10px 0;text-decoration:none;font-family:'Poppins'}
 .dark{background:#ffffff14;color:#fff;border:1px solid #ffffff2a}.goldbtn{background:linear-gradient(90deg,#ffd600,#ff8f00)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{text-align:center;margin:0}.stat b{font-size:34px;color:#00e676;display:block}.stat p{opacity:.75;margin:5px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feat{margin:0;font-size:32px}.feat h3{font-size:16px;margin:9px 0 4px}.feat p{font-size:13px;opacity:.72;margin:0;line-height:1.4}
-input{width:100%;padding:17px;border-radius:16px;border:1px solid #ffffff2a;background:#000a;color:#fff;font-size:18px;text-align:center}
-.code{display:none;font-size:32px;letter-spacing:5px;text-align:center;color:#00e676;font-weight:950;padding:18px;border:2px dashed #00e676;border-radius:18px;margin:14px 0;background:#00e67612}
-.step{display:flex;gap:12px;align-items:center;margin:14px 0}.num{width:36px;height:36px;border-radius:50%;background:#00e676;color:#000;display:grid;place-items:center;font-weight:950;flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{text-align:center;margin:0}.stat b{font-size:34px;color:#00e676;display:block;font-family:'Space Grotesk'}.stat p{opacity:.75;margin:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feat{margin:0;font-size:32px}.feat h3{font-size:16px;margin:9px 0 4px}.feat p{font-size:13px;opacity:.72;margin:0}
+input{width:100%;padding:17px;border-radius:16px;border:1px solid #ffffff2a;background:#000a;color:#fff;font-size:18px;text-align:center;font-family:'Poppins'}
+.code{display:none;font-size:32px;letter-spacing:5px;text-align:center;color:#00e676;font-weight:800;padding:18px;border:2px dashed #00e676;border-radius:18px;margin:14px 0;background:#00e67612;font-family:'Space Grotesk'}
+.step{display:flex;gap:12px;align-items:center;margin:14px 0}.num{width:36px;height:36px;border-radius:50%;background:#00e676;color:#000;display:grid;place-items:center;font-weight:800;flex:none}
 .gold{background:linear-gradient(135deg,#ffe082,#ff8f00);color:#000;text-align:center}
 .creator{text-align:center}.creator .avatar{width:76px;height:76px;font-size:38px;border-radius:50%}
-#install{position:fixed;left:16px;right:16px;bottom:94px;z-index:6;box-shadow:0 14px 35px #000b}
+#install{position:fixed;left:16px;right:16px;bottom:94px;z-index:6}
 nav{position:fixed;bottom:12px;left:12px;right:12px;background:#141424e8;backdrop-filter:blur(18px);border:1px solid #ffffff24;border-radius:25px;display:flex;justify-content:space-around;padding:10px 2px;z-index:6}
-nav button{background:none;border:0;color:#fff;font-size:11px}nav b{display:block;font-size:21px;margin-bottom:2px}
+nav button{background:none;border:0;color:#fff;font-size:11px;font-family:'Poppins'}nav b{display:block;font-size:21px}
 footer{text-align:center;opacity:.65;padding:18px;font-size:13px}
 </style></head><body>
-<div class="top"><div class="logo">JAY5<span>-md</span></div><div class="online">● ONLINE</div></div>
+<div class="top"><div class="logo">JAY5<span>-md</span></div><div id="status">● ONLINE</div></div>
 
 <section id="home" class="active">
 <div class="hero"><div class="avatar">🤖</div><h1>JAY5<span>-md</span></h1><p class="sub">The fast, powerful WhatsApp bot.<br>Link your number in seconds and enjoy.</p>
 <button class="btn" onclick="show('pair')">🔗 Link My Bot Now</button>
 <button class="btn dark" onclick="show('community')">✈️ Join Telegram Channel</button></div>
-
 <div class="stats">
 <div class="card stat"><b id="bots">1</b><p>🤖 Active Bots</p></div>
 <div class="card stat"><b id="sessions">0</b><p>📱 Total Sessions</p></div>
 <div class="card stat"><b id="users">0</b><p>👥 Total Users</p></div>
-<div class="card stat"><b>24/7</b><p>⚡ Bot Uptime</p></div>
-</div>
-
+<div class="card stat"><b>24/7</b><p>⚡ Bot Uptime</p></div></div>
 <h2>✨ Why JAY5-md?</h2>
 <div class="grid">
 <div class="card feat">⚡<h3>Super Fast</h3><p>Instant command replies</p></div>
@@ -46,69 +47,55 @@ footer{text-align:center;opacity:.65;padding:18px;font-size:13px}
 <div class="card feat">⬇️<h3>Downloader</h3><p>Download media easily</p></div>
 <div class="card feat">🛡️<h3>Safe & Stable</h3><p>Your session protected</p></div>
 <div class="card feat">🎵<h3>Music & Media</h3><p>Songs, stickers & more</p></div>
-<div class="card feat">👑<h3>Premium</h3><p>Exclusive, coming soon</p></div>
-</div>
-
+<div class="card feat">👑<h3>Premium</h3><p>Exclusive, coming soon</p></div></div>
 <div class="card creator"><div class="avatar">👨‍💻</div><h2>Created by Ryan</h2><p class="sub">Developer & Owner of JAY5-md</p>
 <a class="btn dark" href="https://wa.me/256753799497">💬 Contact Ryan</a></div>
 </section>
 
-<section id="pair">
-<div class="card"><h2>🔗 Link Your Bot</h2><p class="sub">Enter your WhatsApp number with country code. No + sign, no spaces.</p>
+<section id="pair"><div class="card"><h2>🔗 Link Your Bot</h2><p class="sub">Enter WhatsApp number with country code, no + sign.</p>
 <input id="num" type="tel" placeholder="2567XXXXXXXX">
 <button class="btn" onclick="pair()">✨ Get Pairing Code</button>
 <div class="code" id="code"></div><p id="msg" style="text-align:center"></p></div>
 <div class="card"><h3>How to link:</h3>
 <div class="step"><div class="num">1</div><p>Enter number, tap Get Pairing Code</p></div>
-<div class="step"><div class="num">2</div><p>Open WhatsApp > Settings > Linked Devices</p></div>
-<div class="step"><div class="num">3</div><p>Tap Link a Device > Link with phone number</p></div>
-<div class="step"><div class="num">4</div><p>Enter the code shown here. Done ✅</p></div></div>
-</section>
+<div class="step"><div class="num">2</div><p>WhatsApp > Linked Devices</p></div>
+<div class="step"><div class="num">3</div><p>Link a Device > Link with phone number</p></div>
+<div class="step"><div class="num">4</div><p>Enter code shown here ✅</p></div></div></section>
 
-<section id="premium"><div class="card gold"><h1>👑</h1><h2>JAY5-md PREMIUM</h2><h3>COMING SOON</h3><p>Exclusive commands, faster speed and special features are loading...</p><button class="btn dark" disabled>🔒 Coming Soon</button></div></section>
+<section id="premium"><div class="card gold"><h1>👑</h1><h2>JAY5-md PREMIUM</h2><h3>COMING SOON</h3><p>Exclusive features loading...</p><button class="btn dark" disabled>🔒 Coming Soon</button></div></section>
 
 <section id="contact"><div class="card"><h2>📞 Contact Us</h2><p class="sub">Need help linking bot? Talk to us direct.</p>
-<a class="btn" href="https://wa.me/256753799497">💬 WhatsApp: 0753 799497</a>
-<a class="btn dark" href="https://t.me/Jay5mdbot">✈️ Telegram: @Jay5mdbot</a></div>
+<a class="btn" href="https://wa.me/256753799497">💬 Chat on WhatsApp</a>
+<a class="btn dark" href="https://t.me/Jay5mdbot">✈️ Chat on Telegram</a></div>
 <div class="card creator"><div class="avatar">👨‍💻</div><h3>Created by Ryan</h3><p class="sub">JAY5-md Developer</p></div></section>
 
-<section id="community"><div class="card"><h2>👥 Community</h2><p class="sub">Join our official Telegram channel for bot updates, new features, announcements and support.</p>
+<section id="community"><div class="card"><h2>👥 Community</h2><p class="sub">Join official Telegram channel for updates and announcements.</p>
 <a class="btn" href="https://t.me/jay5bbot">✈️ Join Telegram Channel</a>
 <a class="btn dark" href="https://t.me/Jay5mdbot">🤖 Open Telegram Bot</a></div></section>
 
 <footer>JAY5-md © 2026 • Created by Ryan</footer>
 <button class="btn goldbtn" id="install" onclick="installApp()">📲 Install JAY5-md App</button>
-
 <nav>
-<button onclick="show('home')"><b>🏠</b>Home</button>
-<button onclick="show('pair')"><b>🔗</b>Pairing</button>
-<button onclick="show('premium')"><b>👑</b>Premium</button>
-<button onclick="show('contact')"><b>📞</b>Contact</button>
-<button onclick="show('community')"><b>👥</b>Community</button>
+<button onclick="show('home')"><b>🏠</b>Home</button><button onclick="show('pair')"><b>🔗</b>Pairing</button><button onclick="show('premium')"><b>👑</b>Premium</button><button onclick="show('contact')"><b>📞</b>Contact</button><button onclick="show('community')"><b>👥</b>Community</button>
 </nav>
-
 <script>
 function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');scrollTo(0,0)}
+function setStatus(on){let s=document.getElementById('status');s.innerText=on?'● ONLINE':'● OFFLINE';s.classList.toggle('off',!on)}
+async function checkStatus(){
+ if(!navigator.onLine)return setStatus(false);
+ try{let r=await fetch('/stats?t='+Date.now(),{cache:'no-store'});setStatus(r.ok);
+  if(r.ok){let d=await r.json();bots.innerText=d.bots??1;sessions.innerText=d.sessions??0;users.innerText=d.users??0}
+ }catch(e){setStatus(false)}
+}
+addEventListener('online',checkStatus);addEventListener('offline',()=>setStatus(false));
+checkStatus();setInterval(checkStatus,10000);
 async function pair(){
- let n=document.getElementById('num').value.replace(/\D/g,'');
- let msg=document.getElementById('msg'),code=document.getElementById('code');
- if(n.length<10){msg.innerText='Enter correct number 😕';return}
+ let n=num.value.replace(/\D/g,'');if(n.length<10)return msg.innerText='Enter correct number 😕';
  msg.innerText='Generating pairing code... ⏳';code.style.display='none';
- try{
-  let r=await fetch('/pair?number='+n);let d=await r.json();
-  let c=d.code||d.pairingCode;
-  if(!c)throw 0;
-  code.innerText=c;code.style.display='block';msg.innerText='Enter this code in WhatsApp ✅';
- }catch(e){msg.innerText='Pairing server is waking up, try again in 30 seconds 😕'}
+ try{let r=await fetch('/pair?number='+n);let d=await r.json();let c=d.code||d.pairingCode;if(!c)throw 0;
+ code.innerText=c;code.style.display='block';msg.innerText='Enter this code in WhatsApp ✅';
+ }catch(e){msg.innerText='Pairing server waking up, try again in 30 seconds 😕'}
 }
-fetch('/stats').then(r=>r.json()).then(d=>{
- document.getElementById('bots').innerText=d.bots??1;
- document.getElementById('sessions').innerText=d.sessions??0;
- document.getElementById('users').innerText=d.users??0;
-}).catch(()=>{});
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
-async function installApp(){
- if(deferred){deferred.prompt();await deferred.userChoice}
- else alert('Tap browser menu ⋮ > Install app / Add to Home screen 📲');
-}
+async function installApp(){if(deferred){deferred.prompt();await deferred.userChoice}else alert('Tap browser menu ⋮ > Install app / Add to Home screen 📲')}
 </script></body></html>
